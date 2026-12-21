@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the revision consulted."
+title: "Connected Euclidean sets with a single nondegenerate connected type"
+authors:
+  - family-names: Lopez
+    given-names: Javi
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/Javilop/erdos-910-connected-sets"
+date-released: 2026-12-21
+preferred-citation:
+  type: unpublished
+  title: "Connected Euclidean sets with a single nondegenerate connected type"
+  authors:
+    - family-names: Lopez
+      given-names: Javi
+  year: 2026
+  url: "https://github.com/Javilop/erdos-910-connected-sets/blob/main/paper.pdf"
+  license: CC-BY-4.0

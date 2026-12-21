@@ -1,0 +1,1231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Connected Euclidean sets with a single nondegenerate connected type},pdfauthor={Javi Lopez with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 910\quad / \quad TOPOLOGY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Connected sets with a single type}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez \enspace / \enspace OpenAI Codex \qquad\href{https://github.com/Javilop/erdos-910-connected-sets}{Source and proof guide}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\operatorname{ind}}
+\setlist{itemsep=2pt,topsep=5pt,parsep=0pt,leftmargin=*}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\B}{\mathcal B}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{14pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\color{ink}Connected Euclidean sets with a single\\ nondegenerate connected type\par}
+\medskip
+{\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad December 2026\par}
+\medskip
+\begin{abstract}
+For each positive integer $k$ we construct in ZFC a connected subset of
+$\R^{2k+1}$ of dimension $k$ that is homeomorphic to every one of its
+nondegenerate connected subsets. It has exactly continuum many such
+subsets. Thus a single example with $k=2$ gives negative answers to both
+questions of Erd\H os about connected types and cardinalities. The main
+step is to construct one function on a metric tree for which the graph
+can be carried homeomorphically onto its restriction to every subtree
+that still gives a connected graph.
+\end{abstract}
+
+\section{The questions and the construction}
+
+A nondegenerate set has at least two points. Put $\cc=2^{\aleph_0}$.
+We use the usual topology on every Euclidean space and the subspace
+topology on all its subsets. Dimension means covering dimension, equal
+to small inductive dimension for separable metrizable spaces.
+
+\begin{theorem}\label{main}
+For every integer $k\ge1$ there is a connected set $X\subset\R^{2k+1}$
+of dimension $k$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every nondegenerate connected subset of $X$ is homeomorphic to $X$,
+\item the set of all nondegenerate connected subsets of $X$ has cardinality $\cc$.
+\end{enumerate}
+\end{theorem}
+
+Erd\H os asked whether every nondegenerate connected Euclidean set contains
+a nondegenerate connected subset of a different homeomorphism type
+\cite[p.~445]{E44}. His second question concerned the number of connected
+subsets in dimension greater than one, asking for $2^{\cc}$ in
+\cite[p.~446]{E44} and for strictly more than $\cc$ in \cite[p.~77]{E82}.
+These are the two questions grouped as \href{https://www.erdosproblems.com/910}{problem 910}.
+All connected subsets count, including those that are not relatively closed.
+In particular the first question differs from the corresponding question
+about subcontinua of a continuum.
+
+Erd\H os \cite[p.~77]{E82} attributes counterexamples under the continuum
+hypothesis to M.~E.~Rudin. The theorem stated in \cite[p.~15]{R} gives
+a connected plane set whose nondegenerate connected subsets have at most
+countable complement in the set. That theorem does not state the
+homeomorphism assertion. The cardinality conclusion alone already
+follows from Duda \cite[Theorems 2 and 6]{D}. Indeed the connected graph
+of dimension two in his construction projects continuously and
+injectively onto an interval, so each connected subset is determined
+by an interval. See also the separate treatment of the second question
+in \cite{N}. Our purpose is to obtain the homeomorphism property in
+ZFC, together with the dimension and counting conclusions in one example.
+
+\step{Outline.}
+Fix $d=k+1\ge2$. The vertical space $W$ consists of copies of $\R^d$
+joined at a countable dense set $M$ of cut points. The horizontal space
+$T$ consists of countably many intervals, called spines, joined to form
+a trivalent tree. Only terminals of $T$ will have heights in $M$.
+We construct a function $f:T\to W$ and write
+\[
+ X_S=\{(x,f(x)):x\in S\},\qquad X=X_T .
+\]
+We will eventually embed $X$ in Euclidean space. The projection of a
+connected $X_S$ is a convex subtree. We arrange that its true terminals
+of each height in $M$ must be dense in it. Conversely these conditions
+force connectedness. The mechanism is a graph intersection condition,
+in the tradition of Jones \cite{J}, imposed on a sequence of Cantor sets.
+
+The difficulty is to make the \emph{same} graph work for every possible
+pruning of the tree. We first construct a countable list of maps at each
+of the Cantor levels. These maps support continuum many ways of matching
+the remaining branches of two intervals. A restriction on cycles of gap
+matches lets us label all the points missed by the Cantor sets at once.
+We then fit the interval maps together along tree arcs. A metric on
+vertical homeomorphisms controls convergence between the different arcs,
+including at new endpoints created by pruning.
+
+Sections~\ref{vertical} and~\ref{horizontal} give the two spaces and the
+connectivity test. Sections~\ref{levels} and~\ref{bands} construct the
+heights with the required interval maps. Sections~\ref{arcs} and~\ref{assembly}
+assemble the homeomorphisms. Section~\ref{dimension} calculates the
+dimension and cardinality.
+
+\section{The vertical space and its motions}\label{vertical}
+
+Begin with a root copy of $\R^d$. At each rational vector glue the origin
+of a new copy. In each new copy repeat at all rational vectors other
+than the origin. Use the union $W$ of the finite generations, with no
+completion. The copies are indexed by finite sequences of attachment
+sites. With each copy is associated its subtree of descendants.
+The \emph{markers} $M$ are all gluing points. In each copy they are exactly
+$\Q^d$, including the origin of a nonroot copy.
+
+Use Euclidean distance within one copy. Between copies sum the Euclidean
+distances through the successive gluing points on the unique chain of
+copies between them. The formula is independent of which incident copy
+is used at a marker, and the triangle inequality follows by shortening
+a detour through a third point. Each copy is closed by completeness,
+and $W$ is separable. The two sides of each gluing are open after the
+marker is removed. In particular a connected set meeting both sides
+contains that marker. Two nonmarkers can be joined in $W$ by a path
+meeting only finitely many markers, those along the chain of copies.
+Indeed in one copy a path of two straight segments can avoid all
+markers except prescribed endpoints. Choose its intermediate point
+off the countably many forbidden lines, using $d\ge2$.
+
+In the root fix the line and the nonmarker heights
+\[
+ L=\R\times\{0\}^{d-1},\qquad c_j=(0,j+\sqrt{2},0,\ldots,0)
+ \quad(j=1,2,\ldots).
+\]
+Let $v(w)$ be the second coordinate of the root projection of $w$,
+where points outside the root project to their first attachment.
+This is a $1$-Lipschitz function. Write $H_R=\{w:v(w)>R\}$.
+
+\subsection{Local translations}
+In a copy take a rational center $u$, rational $\rho>0$ and rational
+translation vector $a$ with $|a|<\rho/4$, using Euclidean length. The map
+\[
+  z\longmapsto z+a\max\{0,\min\{1,\,2-2\|z-u\|_\infty/\rho\}\}
+\]
+translates the inner half of the cube of radius $\rho$ and fixes the
+outside. The perturbation of the identity is Lipschitz with constant
+less than $1/2$. Solving the inverse equation by contraction proves
+bijectivity, and the map and its inverse are $2$-Lipschitz. It permutes
+rational vectors since it is finitely piecewise affine with rational
+data and invertible linear parts. In a nonroot copy require it to fix the
+origin. In the root require it to preserve $L$ setwise.
+
+Lift such a map to $W$ by moving the child subtrees at the permuted sites
+by the canonical identifications, keeping all descendant coordinates.
+Act as the identity elsewhere. The distance formula shows that the
+lift and its inverse are still $2$-Lipschitz. Let $G$ be the countable
+group generated by these lifts. It preserves $M$ and $L$. Every $h\in G$
+is bi-Lipschitz and fixes $H_R$ pointwise for some $R>1$. This last
+claim follows first for generators and then for finite products.
+We say that such an $R$ is an \emph{upper bound} for $h$. Choose increasing
+subgroups $G_n$ with union $G$ by generating with the first $n$ elements
+of an enumeration. Each $G_n$ has a common upper bound. In particular
+we may fix an index $q_n$ with $c_{q_n}$ fixed by all of $G_n$.
+
+\subsection{Testing convergence}
+Fix a dense sequence $a_i$, $i\ge1$, of points of $W$. Write
+$d_i(y)=\min\{1,\operatorname{dist}(y,a_i)\}$. On \emph{all} homeomorphisms
+of $W$ use the metric
+\[
+  D(g,h)=\sum_{i\ge1}2^{-i}\sup_{y\in W}|d_i(gy)-d_i(hy)|.
+\]
+It is a metric since the tests $d_i$ separate points. We use only
+the following elementary comparison. For any two sequences $u_n,w_n$
+in $W$,
+\begin{equation}\label{test}
+  \bigl(\forall i,\ |d_i(u_n)-d_i(w_n)|\to0\bigr)
+  \ \Longrightarrow\
+  \bigl(u_n\to z\ \Longleftrightarrow\ w_n\to z\bigr)
+  \quad(z\in W).
+\end{equation}
+Choose an anchor $a_i$ arbitrarily close to $z$ and use the triangle
+inequality at that fixed anchor. In particular $D(g_n,h_n)\to0$ permits
+replacing $g_n y_n$ by $h_n y_n$ in convergence tests with arbitrary
+varying inputs $y_n$. This works in both directions with the same inputs.
+
+We say a sequence $H_n$ of motions \emph{matches} $u$ to $w$ if for
+every sequence $y_n$ in $W$,
+\begin{equation}\label{match}
+             y_n\to u\quad\Longleftrightarrow\quad H_ny_n\to w .
+\end{equation}
+The same holds if the indices are replaced by any sequence tending to
+infinity. For increasing subsequences fill in omitted terms with $u$
+for the forward implication and $H_n^{-1}w$ for the reverse one. In
+general a violating subsequence would have a further subsequence of
+strictly increasing indices.
+
+\begin{lemma}[Vertical motions]\label{moves}
+Let $h\in G$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $j,l$ some $h'\in G$ agrees with $h$ on $L$ and
+sends $c_j$ to $c_l$. If $R$ is an upper bound for $h$ and both points
+lie in $H_R$, one may take $h'=b h$ with $b$ supported in $H_R$.
+Every such $b$ leaves all tests $d_i$ with $v(a_i)<R-1$ unchanged.
+\item Given $w\in W$ and $\varepsilon>0$, there are a marker $m$
+and a sequence $H_n\in G$ matching $m$ to $w$, with a common upper bound
+and $D(H_n,h)<\varepsilon$ for all $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), the difference $c_l-c_j$ is rational. Subdivide the translation
+into finitely many equal small moves in cubes with rational centers
+sufficiently close to the successive locations, inside the prescribed
+upper half-space. This gives a motion $t_{j,l}$ fixing $L$ pointwise.
+It can always be made above height $1$, or above $R$ when specified.
+In the latter case $h$ fixes $c_j$, so take $t_{j,l}h$. In general
+choose $q$ so large that $hc_q=c_q$ and take $t_{q,l}h t_{j,q}$.
+For the assertion about the tests, $b$ preserves $H_R$ setwise, and
+the indicated tests are identically one there.
+
+For (b), if $w$ is a marker use $m=h^{-1}w$ and the constant motion $h$.
+Otherwise $w$ belongs to a unique copy $P$. Choose finitely many initial
+tests so that the tail in $D$ is less than $\varepsilon/2$. For each of
+their anchors strictly in a child subtree of $P$, exclude the point of
+attachment of that subtree to $P$. These finitely many sites are rational.
+Choose a small rational cube around $w$ in $P$ avoiding them and also
+the origin if $P$ is a nonroot copy. In the root take the cube disjoint
+from $L$ if $w\notin L$, and centered on $L$ if $w\in L$.
+
+Choose rational vectors $b,b_n$ very near $w$ in the inner half-cube
+with $b_n\to w$, taking them on $L$ in the last case. We may assume
+$|b_n-b|<\min(\rho/4,\varepsilon/2)$ for every $n$. Lift the local
+translation by $b_n-b$ to $k_n$ and set $m=h^{-1}b$, $H_n=k_n h$.
+The lifts have a common upper bound. Distances to any of the chosen
+anchors change by at most $|b_n-b|$. Indeed no child subtree containing
+such an anchor strictly inside is moved. For any input in a moving
+subtree the part of its distance up to the moving attachment is
+unchanged. Only a segment in $P$ can change, with one endpoint
+displaced by at most $|b_n-b|$. The same estimate applies for inputs
+in $P$, including when the anchor is itself in $P$. This proves the
+bound in $D$. Finally $H_nm=b_n\to w$, and the $H_n$ and their inverses
+have uniform Lipschitz bounds for this fixed $h$. This proves
+\eqref{match}.
+\end{proof}
+
+\section{The horizontal tree and connected subgraphs}\label{horizontal}
+
+Use countably many spines, each parametrized by $[0,1]$. At first keep
+their interior coordinates disjoint. In each spine put $C_0=\{0,1\}$.
+Obtain $C_n$ by adjoining to $C_{n-1}$ an affine copy of the middle
+thirds Cantor set on the closure of each gap of $C_{n-1}$. A gap is a
+component of the open complement in the parameter interval. For $n\ge1$
+the set $C_n$ is compact, perfect and nowhere dense, and $C_{n-1}$ is
+nowhere dense in $C_n$. No endpoint of an $n$-gap belongs to $C_{n-1}$.
+Indeed the new Cantor set in an old gap accumulates on both its ends.
+The gap mesh is at most $3^{-n}$, and the closure of each new gap is
+strictly inside its parent gap. Call points outside all $C_n$ residual.
+
+Select two disjoint countable dense sets of residual sites in each spine,
+the branch sites and the auxiliary sites. This is possible by Baire's
+theorem. Enumerate their union over all spines without repetitions as
+$B=\{b_1,b_2,\ldots\}$. The prescribed height of $b_j$ is $c_j$.
+Starting with one spine, attach one new spine by its initial endpoint at
+every branch site and repeat on all new spines. Label the spines by
+finite sequences of branch indices so that all have been used. Give
+the spines positive lengths with finite sum. Use the intrinsic tree
+metric on the resulting union $T$ of the finite generations, again
+without completion. An attachment has its interior coordinate and
+height in the parent spine.
+
+The two original ends and the distal ends of all the added spines are
+the \emph{true terminals} $E$. Each other point is interior to exactly
+one spine. It has order three at a branch site and two otherwise, where
+order counts the components after deletion. These components, called
+directions, are open. Indeed the arc between two points is the finite
+concatenation of the relevant spine segments, and access to a different
+direction passes through the deleted point. Thus a connected subset is
+convex, meaning that it contains the arc between any two of its points.
+Conversely a convex subset is connected. The tree is totally bounded,
+since a finite union of spines closed under ancestry can leave arbitrarily
+small total length outside that union.
+
+Give each member of $E$ a height in $M$ so that the terminals of every
+marker height are dense in $T$. On each spine partition the branch
+sites into countably many dense classes indexed by $M$, giving the
+terminal of the attached child its class marker. Distinct child lengths
+tend to zero, proving the density. Assign arbitrary markers to the two
+original ends.
+
+Require all interior heights to lie in $W\setminus M$. The additional
+requirement on $f$ for connectivity is the following \emph{graph test}
+on every spine and every $C_n$ with $n\ge1$:
+\begin{equation}\label{jones}
+\begin{gathered}
+ K\subset C_n\times(W\setminus M)\ \text{compact},\qquad
+ \operatorname{int}_{C_n}(\pr_1 K)\ne\varnothing\\
+ \Longrightarrow\quad (x,f(x))\in K\quad\text{for some }x\in C_n\cap(0,1).
+\end{gathered}
+\end{equation}
+At this point we work conditionally on \eqref{jones}, which will be
+obtained in Section~\ref{levels}. It implies that every nontrivial
+spine interval realizes every nonmarker height. Indeed a compact
+nonempty clopen part $Q$ of some $C_n$ lies inside the interval,
+by shrinking gap mesh and zero-dimensionality. Apply \eqref{jones}
+to $Q\times\{w\}$.
+
+\begin{lemma}[Connectivity]\label{connect}
+For $S\subset T$ with at least two points, $X_S$ is connected if and
+only if $S$ is convex and, for each $m\in M$, the terminals of $E\cap S$
+of height $m$ are dense in $S$. In particular $X$ is connected.
+\end{lemma}
+
+\begin{proof}
+Suppose $X_S$ is connected. Its projection $S$ is convex. Every
+nonempty relatively open part $O$ of $S$ contains a nontrivial closed
+subarc in the interior of a single spine, by going toward a different
+point of $S$. Choose such a subarc with a positive margin in $O$,
+so its $\eta$-neighborhood in $S$ stays in $O$ for some $\eta>0$.
+Side subtrees attached to that spine have summable total lengths.
+Avoiding the finitely many attachment points of side subtrees of
+total length at least $\eta$, choose a smaller interval $[a,b]$
+with endpoints of order two in $T$.
+
+Cut off the open direction at $a$ away from $b$ and that at $b$ away
+from $a$. The middle region of $S$ left by the cuts lies in $O$.
+Its graph is a continuous image of $X_S$. Collapse each removed
+direction to the graph point at its cut and keep the middle fixed.
+This is continuous by pasting on three relatively closed sets, adjoining
+the cut to each direction. The height projection of the middle graph is
+therefore connected and is dense in $W$ by \eqref{jones} on $[a,b]$.
+It meets both sides of each gluing and so contains every marker.
+Only true terminals have marker heights, giving the necessity.
+
+Conversely, suppose the two conditions hold and $X_S$ separates.
+There exist disjoint relatively open $U,V\subset S\times W$ covering
+the graph and both meeting it. For instance compare distances to the
+two parts of a separation. Their projections are open and cover
+the connected $S$, so they overlap. Thus some nonempty relatively
+open $O\subset S$ and nonmarkers $u,w$ satisfy
+$O\times\{u\}\subset U$ and $O\times\{w\}\subset V$.
+Join $u,w$ by a path meeting only finitely many markers as above.
+For each such marker $m$ in turn, choose a terminal of height $m$ in
+the current open set and shrink that set to a nonempty relatively
+open subset over which the constant height $m$ lies in $U\cup V$.
+This uses the density assumption and openness, and involves just
+finitely many shrinkings.
+
+In the resulting open set take a nontrivial subarc of a single spine,
+and in it a compact nonempty clopen part $Q$ of some $C_n$ away from
+the spine ends. Cover the nonmarker part of the path by countably many
+compact subpaths $F$ missing $M$. For each of them
+$(Q\times F)\setminus(U\cup V)$ is compact, and its projection is
+nowhere dense in $Q$ by \eqref{jones}, since $Q$ is open in $C_n$.
+By Baire's theorem some $x\in Q$ avoids all these projections.
+The entire path at $x$ is then covered by $U,V$, contrary to its
+connectedness and the choices of $u,w$.
+\end{proof}
+
+\begin{lemma}[Pruned trees]\label{prune}
+If $X_S$ is nondegenerate and connected, $S$ is spanned by the arcs
+between its countably many terminals. Every nonempty direction in $S$
+contains true terminals of every marker height. On every nontrivial
+open arc in $S$ both the sites trivalent in $S$ and the remaining
+sites of $B$ are dense.
+\end{lemma}
+
+\begin{proof}
+The directions at a point of $S$ are the nonempty intersections with
+its directions in $T$, so the second assertion follows from
+Lemma~\ref{connect}. The terminals of $S$ are its order-one points.
+They include $E\cap S$ and may include new truncation points.
+Each spine meets $S$ in an interval, possibly a singleton or empty,
+and only included endpoints of that interval can be terminals.
+Thus there are at most countably many. Every nonterminal lies between
+true terminals in two of its directions.
+
+Take a short closed subarc of the given open arc. True terminals of $S$
+can be found arbitrarily close to an interior point of this subarc.
+A sufficiently close one lies off the subarc and the path to it
+leaves the subarc at an interior point. This point is trivalent in
+$S$, hence belongs to $B$. The auxiliary sites alone give density
+of the other type, by passing to a subarc of a single spine.
+\end{proof}
+
+\section{Maps on the Cantor levels}\label{levels}
+
+We now construct $f$ on the levels $C_n$ in all spine interiors.
+We work in the disjoint sum of the parameter intervals. Thus a gap name
+includes its spine. At each level we want many partial homeomorphisms
+with compatible heights, as well as a restriction on how they send
+gaps to gaps. We give the construction in detail.
+
+A \emph{portion} at level $n$ is a nonempty intersection of $C_n$
+with an open interval inside $(0,1)$. An internal gap of a portion
+has both its endpoints in the portion. A \emph{template} requests a
+monotone bijection $u$ from one portion onto another, with specified
+orientation and a motion $h_u\in G_n$. The presence or absence of
+extrema must match in the specified orientation. A finite list of
+internal gap pairs may be prescribed in the required order, giving
+a partial bijection. Templates have distinct formal names, even when
+their data agree. A designated subfamily is called regular.
+At any one level assume all prescribed pairs of regular templates use
+only vertices in a fixed finite set $F$ of $n$-gaps. Other templates
+do not have this restriction.
+
+\begin{lemma}[Simultaneous maps]\label{template}
+Given any countable list of these templates at each level, we can
+realize them by homeomorphisms and label all interior points of the
+levels in $W\setminus M$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The graph test \eqref{jones} holds, and $f(ux)=h_u f(x)$
+on every template domain.
+\item Both endpoints of each $n$-gap have height $c_{q_n}$.
+\item At a fixed level draw an edge for every internal gap matched
+by a regular template, remembering the template and its input gap.
+Any nonempty closed walk without immediate backtracking, also at
+the cyclic join, uses only prescribed edges.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We construct the maps and labels one absolute level at a time.
+Write $C=C_n$, $P=C_{n-1}$ in each spine.
+
+\step{Interval coordinates.}
+There is a continuous nondecreasing surjection $\rho:C\to[0,1]$
+identifying the two ends of each gap, with exactly those pairs as
+nonsingleton fibers and their images precisely $\Q\cap(0,1)$.
+Indeed take the cumulative distribution function of a nonatomic
+probability of full support on $C$, obtained for instance by a
+homeomorphism from Cantor space. It is constant across the closed
+gaps, and increases between two points of $C$ whenever the intervening
+open interval meets $C$. Its restriction is onto. The images of gaps
+form a countable dense subset of the open unit interval. Carry that
+set to the interior rationals by an increasing homeomorphism, using
+order back-and-forth and completion.
+
+In this description $C$ is an interval with each interior rational
+split into two consecutive points. Its order topology is the subspace
+topology. A template corresponds to a monotone homeomorphism between
+the closed hulls of the two quotient portions, matching the interior
+rationals bijectively. Such a map lifts uniquely, using the ordered
+pairs at the rationals, reversed if decreasing. At the two outer
+ends retain just the stipulated extrema, if present. An included
+extremum can only be one side of a split pair. The internal gaps
+correspond to the rational positions strictly inside the hulls.
+In particular points other than gap endpoints in the portions have
+irrational coordinates in the interiors of the hulls. They are
+carried to points of the same kind. The compact set $\rho(P)$ is
+nowhere dense since it misses every interior rational.
+
+\step{Countable requirements.}
+Keep all prescribed arrows from the beginning. At each finite stage
+we have added only finitely many more. Each template has a finite
+partial matching of its interior rationals respecting its orientation.
+For the regular templates ignore the prescribed edges and contract
+$F$ to a single vertex when $F$ is nonempty. Require the remaining
+undirected multigraph to be a forest, counting loops and parallel
+pairs as cycles. In adding an edge we may always keep one end fresh,
+outside $F$ and outside the vertices of the finitely many arrows
+added so far. Initial prescriptions of unrestricted templates do
+not enter this freshness condition. Each template must of course
+respect its own finite prescribed matching.
+Even in a specified open order interval there are infinitely many
+choices. Include the countably many tasks to match every interior
+rational on each side of every template, always choosing a fresh
+counterpart when needed.
+
+This forest condition suffices for (c). A walk avoiding $F$ would
+be in a forest if it used only unprescribed edges, as it must there.
+A closed walk visiting $F$ and using an unprescribed edge would have
+a nonempty excursion from the contracted vertex back to it along
+unprescribed edges. A farthest vertex in such an excursion forces
+immediate backtracking. The same argument for a closed walk entirely
+in a tree uses the cyclic join if needed.
+
+We interleave additional countably many tasks. A word in the template
+names and their inverses is reduced if no letter is immediately
+followed by its inverse. In each spine fix a countable dense sequence
+of irrational interior positions $p_i$ in quotient coordinates. Put
+\[
+ K_r=\rho(P)\cup\{p_1,\ldots,p_r\}\qquad(r\ge1)
+\]
+in that spine. Each $K_r$ is compact nowhere dense and avoids the
+interior rationals. We will exclude every nonempty reduced return
+from $K_r$ to $K_r$, allowing distinct starting and ending spines.
+
+For each reduced word of length $s>0$ take pairwise disjoint compact
+intervals $Q_0,\ldots,Q_{s-1}$ with rational ends, lying strictly
+inside the outgoing domain hulls and, where applicable, the incoming
+range hulls. Coordinates in different spines are disjoint. Exclude
+trajectories $x_0,\ldots,x_s$ along the word such that
+\[
+ x_0\in K_r,\qquad x_i\in Q_i\quad(0\le i<s)
+\]
+and either $x_s\in K_r$ or $x_s=x_j$ for a specified $j<s$.
+These tests suffice. A return either has distinct positions before
+the last or has a shorter prefix ending at its first repeated position.
+The positions before the last in the chosen path are distinct interior
+irrationals and admit the required disjoint intervals.
+
+\step{Forcing one exclusion by finitely many pairs.}
+Temporarily complete the finitely many involved templates by arbitrary
+order back-and-forth on their interior rationals, retaining all finite
+data on each template but ignoring the forest in these temporary
+completions. Extend by order to homeomorphisms of the closed hulls.
+Through position $s-1$ the allowed prefixes form a compact set of
+tuples, defined by the position restrictions and finitely many
+continuous equations. The projection at each position is compact
+nowhere dense and avoids the rationals. Indeed the starting set is
+contained in $K_r\cap Q_0$ and each prefix acts by a homeomorphism on
+its open domain in the interiors.
+
+Let $Z_*$ be the projection at position $s-1$ and let $u$ be the
+last oriented letter, possibly an inverse. For the forbidden output
+set $A$ take $K_r$ or the entire projection at the designated earlier
+position. We may assume the indicated spines agree. Precompose $u$
+by an increasing homeomorphism $\beta$ supported in $Q_{s-1}$,
+fixing its endpoints and all frozen inputs of this oriented letter,
+such that
+\[
+                 \beta(Z_*)\cap u^{-1}(A)=\varnothing .
+\]
+To do this, cut $Q_{s-1}$ at the finitely many frozen inputs there.
+All cuts are rational, so each piece of $Z_*$ is compactly inside its
+cell. Move its convex hull inside an open interval of that cell
+missing the closed nowhere dense pullback of $A$, by an increasing
+piecewise linear motion fixing the cell ends. For a singleton choose
+any point of the open interval as its image.
+
+Replacing $u$ by $u\beta$ and its inverse by $\beta^{-1}u^{-1}$
+does not change the allowed prefixes. All earlier uses of $u$ have
+input outside $Q_{s-1}$. All earlier uses of its inverse have output
+outside $Q_{s-1}$, since an inverse step immediately before the last
+letter is excluded by reduction. The equations for each restricted
+prefix are thus equivalent before and after the change. The new
+tuple of maps avoids the specified test. It need not preserve
+rationals outside the finite data.
+
+Avoidance persists in a uniform neighborhood of these maps and
+their inverses on the closed hulls. Otherwise a convergent subsequence
+of the constrained positions, including the final position in its
+compact hull, would give a forbidden path for the modified maps.
+To force this neighborhood, add finitely many interior rational arrows
+near their graphs. More explicitly, subdivide between frozen pairs
+using points so fine that consecutive inputs and consecutive outputs
+have differences smaller than one third the required tolerance, using
+also the hull endpoints. Perturb each new pair slightly to rational
+positions in the same orders, with both vertices fresh for each new
+pair. All consecutive spacings in both coordinates can be kept below
+half the tolerance, with errors at each mesh point arbitrarily small.
+Monotonicity then keeps every completion and its inverse within the
+required tolerance. Fresh vertices preserve the forest. This completes
+one exclusion task.
+
+After all tasks the rational matchings are total in both directions
+and lift as described above. No cycle forbidden by the forest can
+have appeared, since every finite cycle would have appeared at a
+finite stage. No nonempty reduced word takes an old interior point
+into the old set. Also the fixed set of each nonempty reduced word
+is nowhere dense in the level. It is relatively closed on its open
+domain and contains no open set there, since every nonempty open
+piece contains a lift of some $p_i$. The boundary of the domain is
+nowhere dense as well.
+
+\step{Labels.}
+An orbit for these partial homeomorphisms meeting the old interior
+set has just one old point and unique reduced transport from it.
+Indeed two different reduced paths to the same point would give
+a nonempty reduced return by reversing one and cancelling. Extend
+the old labels along those paths by the products of the prescribed
+motions, using inverses for reverse steps. These orbits together
+form a meager set, since there are countably many words and the
+old set is nowhere dense relative to $C$.
+
+The current gap endpoints form a countable invariant set disjoint
+from the old orbits. Give them the value $c_{q_n}$. Among the other
+orbits without an old point, those with a nontrivial reduced loop
+also form a meager set, by the fixed-set conclusion and countably
+many partial transports. Give them the same $c_{q_n}$. This respects
+every template since $G_n$ fixes that point.
+
+The remaining orbits are free and countable. Each nonempty relatively
+open portion meets $\cc$ such orbits, since the complement of a meager
+set in a nonempty open part of a perfect Polish space contains a
+Cantor set. There are at most $\cc$ compact tests \eqref{jones} at
+this level by second countability. Well order them in order type
+at most the initial ordinal of $\cc$. For each choose a fresh free
+orbit meeting the interior of its projection away from $0,1$, give
+that point a height from the corresponding fiber and transport it
+along its orbit. At every step fewer than $\cc$ orbits have been
+used, even if $\cc$ is singular. Label the unused free orbits
+arbitrarily in $W\setminus M$ and transport in the same way.
+Later levels preserve all these labels. This proves the lemma.
+\end{proof}
+
+\section{Simultaneous matching on intervals}\label{bands}
+
+An open interval within a single spine, cut at two sites of $B$ in its
+interior coordinates, will be called a \emph{band}. A request consists
+of two bands, an orientation pairing their ends, a division of the
+interior sites of $B$ on each side into two dense types, and a background
+motion $h\in G$. The types can be specified afresh for each request.
+Optionally specify an upper bound $R$ for $h$ with the property that
+all heights $c_j$ of sites on the two \emph{closed} bands lie in $H_R$.
+There are at most $\cc$ requests. Give each a distinct infinite binary
+sequence as a tag.
+
+\begin{lemma}[Band matching]\label{band}
+One choice of all interior heights satisfies \eqref{jones} and realizes
+every request by a monotone homeomorphism $\phi$ matching the two types
+bijectively. Extend $\phi$ to the paired ends. For each interior $x$
+there is a motion $g_x\in\Homeo(W)$, in $G$ at sites of $B$, such that
+\begin{equation}\label{height}
+                    f(\phi x)=g_x f(x).
+\end{equation}
+For $x_i$ interior tending to any $x$ of the closed band and arbitrary
+$y_i\in W$ we have
+\begin{equation}\label{input}
+              y_i\to f(x)\quad\Longleftrightarrow\quad
+                    g_{x_i}y_i\to f(\phi x).
+\end{equation}
+With a specified bound $R$, all $g_x$ equal $h$ followed by a motion
+fixing the complement of $H_R$ pointwise. On each fixed band, for
+every $\eta>0$ the motions $g_x$ can be approximated uniformly in
+$D$ to within $\eta$ by a field taking only finitely many values in $G$.
+\end{lemma}
+
+\begin{proof}
+\step{Preparing the templates.}
+Choose increasing finite sets $A_n$ exhausting $B$ such that distinct
+members of $A_n$ lie in distinct $(n-1)$-gaps. Take, for instance,
+the longest initial segment of length at most $n$ with this property.
+The mesh estimate proves exhaustion. Let $F_n$ be the set of $n$-gaps
+of the members of $A_n$.
+
+At absolute level $n$ list all the following templates. A regular one
+matches the portions of $C_n$ in two whole open $(n-1)$-gaps. It
+prescribes either no child pair or just the pair of $n$-gaps of two
+specified members of $A_n$ in the respective parents. Include also
+unrestricted templates, outside the regular family, permitting
+arbitrary finite compatible prescriptions and portions cut at
+sites of $B$, earlier gap endpoints or parameter ends. Include both
+orientations when allowed, every motion in $G_n$ and separate names
+for every binary prefix of length $n$. This is a countable table.
+Apply Lemma~\ref{template} with $F=F_n$ at each level. The complete
+requests use this table by taking the prefix of their own tag at every
+level. In particular two requests with distinct prefixes cannot use
+the same formal template.
+
+\step{Refining one match.}
+Start at a level $N$ with $h\in G_N$ so large that the two cuts on
+each side lie in distinct $N$-gaps. Use an unrestricted template with
+motion $h$ to match the two portions of $C_N$ in the bands. Each
+portion has both extrema. The internal gaps are paired as whole gaps.
+At the two ends this leaves paired truncated gaps, each bounded by
+a band end and a gap endpoint. At every further level match the new
+portions within each paired gap. At a truncated gap the portion has
+one extremum next to the band cut, with the old gap endpoint omitted
+on the other side. Thus the extremal conventions agree. Use unrestricted
+templates there. This continues with two truncated gaps, shrinking
+to the ends. Every interior residual point is eventually in a whole
+matched gap.
+
+In a pair of whole gaps we can commit to sending a site $b_j$ to a
+site $b_l$ of the same requested type, provided neither gap already
+carries a commitment. From then on always prescribe the child pair
+containing these sites when refining the corresponding gaps. No
+second commitment is made inside a gap while it carries one. The
+side gaps become free as soon as they separate from the committed
+sites. Use a regular template on this chain as soon as $b_j,b_l$
+both belong to $A_n$, and always thereafter. Until then use an
+unrestricted template with the indicated child prescription.
+An uncommitted whole gap always uses a regular template with no
+prescription.
+
+\step{Choosing the vertical motions during refinement.}
+Each open gap inherits the current motion of its parent, initially
+$h$. This motion is used on its next template unless the following
+change has been installed. For a commitment $b_j\mapsto b_l$ let $a$
+be the inherited motion. Choose $a'\in G$ with $a'c_j=c_l$ and
+$a'|L=a|L$ by Lemma~\ref{moves}(a). Whenever possible use
+$a'=ba$ with $b$ supported above an upper bound for $a$, specifically
+inside $H_s$ with
+\[
+        s=\min(j,l)+\sqrt 2-\theta,\qquad 0<\theta<1.
+\]
+Choose $\theta$ small enough to respect the specified $R$ if present,
+so $s\ge R$ in that case. If the two heights are too low for such
+a choice use the unrestricted part of Lemma~\ref{moves}(a).
+
+Delay the change until the end of a level $m$ such that $a,a'\in G_m$
+and the two matched $m$-gaps containing the committed pair are so small
+that every \emph{other} site in either gap has second height coordinate
+more than two above a common upper bound for $a,a'$. Choose that
+bound also above all cutoffs and upper bounds previously used on this
+chain. This is possible
+by shrinking mesh, since only finitely many indices must be avoided.
+Install $a'$ only in this open matched gap pair, using it from the next
+level on. Both boundary heights are $c_{q_m}$, fixed by both motions.
+Do the same at each paired band end, treated as a prescribed pair
+throughout its shrinking truncated gaps. There is then just one
+boundary height on the inside to preserve. Finish both end changes
+before making interior commitments, and finish each interior change
+before making another commitment.
+
+Every later change inside the region of an installation uses a pair
+of other sites on both sides. The matched central sites remain
+committed to each other. By the clearance just imposed, the later
+change can be made above the support of the inherited motion, with
+the displayed choice of $s$. In particular, if $R$ was specified, all
+changes are postcompositions supported inside $H_R$. In the absence
+of a specified $R$, changes needing the unrestricted rule can occur
+only over the initial background and involve a bounded index on
+one side. There are finitely many of them, as a site is used only
+once on each side.
+
+\step{A common set of regular levels for finite lists.}
+Fix \emph{one} nonprincipal ultrafilter $\U$ on the positive integers
+for the entire construction. For each request construct two provisional
+matches with the same tag. Finish their end preparations and take them
+to the same depth. Alternate turns between the two matches. Each
+match has its own enumeration of tasks, alternating the source and
+target sites inside its bands.
+
+During a turn the active match deals with its next task. If the site
+is still uncommitted, refine until it lies in a whole gap free of
+commitments. This takes finitely many levels, since there are finitely
+many prior commitments and the site differs from their sites on its
+side. Choose a counterpart of the correct type in the corresponding
+free gap, using density. Make the commitment and refine enough to
+complete the vertical installation and ensure that both sites belong
+to the finite lists $A_n$ from then on. Even for a task already met,
+advance at least one level. Throughout these finitely many levels
+the passive match advances by the same number of levels with no new
+commitment. All its whole gaps use regular templates, since its earlier
+commitments are already eligible. The same is true of every previously
+eligible committed chain in the active match.
+
+The two sets of passive levels partition a cofinite tail. Retain the
+match whose passive levels belong to $\U$. Each provisional match
+has handled every task on both sides. For the retained match the
+resulting bijection on the dense union of the matched Cantor portions
+extends uniquely by order completion to the required interval
+homeomorphism. Indeed the remaining gaps shrink to zero on both sides,
+and every later closed child gap is strictly inside its whole parent.
+Interior residual points correspond to interior residual points,
+and the commitments give exactly the required matching of sites.
+This construction for every request has used no as yet unknown
+residual heights.
+
+\step{Excluding loops on the remaining points.}
+Let $Z$ be the disjoint sum of all residual points outside $B$.
+The retained interval maps restrict to partial bijections of $Z$.
+We claim that no nonempty reduced word in the request names and
+their inverses fixes a point of $Z$.
+
+Suppose there is a return. Cancel opposite first and last letters by
+starting at the next point of the actual trajectory until the word
+is cyclically reduced. A nonempty reduced word leaves a nonempty
+word by this operation. Write the trajectory as
+$x_0,\ldots,x_t=x_0$. Choose a common passive level $n$ for the
+finitely many requests in it. The intersection belongs to $\U$ and
+is unbounded. Thus we can require that distinct tags in the word have
+distinct length-$n$ prefixes, and that each visited point lies in a
+whole $(n-1)$-gap for each incident match.
+
+The $n$-gaps of these points form a closed walk of regular arrows.
+An immediate reversal, including at the join, would require the same
+template in opposite senses, hence the same request in opposite
+senses. Consequently Lemma~\ref{template}(c) forces every traversed
+arrow to be prescribed. At each visited point the incident commitments
+refer to the same site, since the sites of $A_n$ are already separated
+in the parent gaps.
+
+None of the visited points equals its designated site. Let $m>n$
+be the first later level at which any of these points is in a gap
+different from that of its designated site. Such a level exists by
+shrinking mesh. At level $m-1$ all traversed parents still carry their
+earlier commitments. Their templates at level $m$ are therefore regular,
+even if the level is active for some requests. The longer prefixes
+still distinguish the tags. We again have a closed walk without
+immediate backtracking, but now at least one edge is unprescribed
+because one child differs from the unique prescribed child of its
+parent. This contradicts Lemma~\ref{template}(c).
+
+Choose a representative in each orbit of $Z$ and assign it an
+arbitrary value in $L\setminus M$. Transport by the restrictions
+$h|L$ of the background motions of the retained requests, and by
+their inverses in reverse steps. The absence of nonempty reduced
+returns gives well-defined labels, even though the family of
+requests may have size $\cc$. Every local change preserved the
+restriction to $L$. This defines $f$ everywhere, once for all requests.
+
+\step{Limits of motions.}
+After any finite number of installations the assigned field on the
+band is piecewise constant, taking values in $G$. On a descending
+chain of installations, after a possible first unrestricted change,
+the cutoffs $s$ tend to infinity. Indeed a bounded cutoff requires
+a bounded site index on at least one side. Each new high correction
+is made above an upper bound for the preceding motion. To see local
+stabilization, fix $A$ and consider the first high step on an infinite
+chain with cutoff $s>A$. Its preceding motion fixes $H_s$ pointwise
+and so preserves the complement. This step and all later corrections
+are the identity on the complement of $H_s$. Hence forward and
+inverse actions agree with the preceding ones throughout $\{v\le A\}$.
+These regions exhaust $W$ by their interiors, giving mutually inverse
+homeomorphisms in the limit. Take these limits for $g_x$. A site or a point of a Cantor level sees
+only finitely many changes. Formula \eqref{height} follows for these
+points from their installations or templates, and on $Z$ from the
+common restriction to $L$.
+
+For any finite list of initial tests $d_i$ only finitely many
+installations anywhere in the band need be retained. Indeed all
+sufficiently high corrections leave those tests unchanged on every
+input by Lemma~\ref{moves}(a), and only finitely many corrections
+have a cutoff below any fixed number. A finite initial segment through
+all relevant changes therefore gives the stated uniform approximation
+by a finite-valued field.
+
+Finally fix $x$ in the closed band. Enlarge that finite initial segment
+to include the matching of $x$ if it belongs to a level, its installation
+if it is a site, or its end preparation if it is an end. On $Z$ all
+fields already agree on $L$. At every interior break of the finite
+field the adjacent motions agree on the height of the break, because
+it was a gap endpoint fixed by the two motions when the change was
+installed. Further changes use strictly smaller gaps away from that
+endpoint. Thus at $x$ all adjacent values carry $f(x)$ to $f(\phi x)$,
+and the finite field has property \eqref{input} by continuity of each
+of its finitely many homeomorphisms and inverses. For each chosen test
+its values on arbitrary inputs agree with those of the final field.
+If $y_i\to f(x)$ this proves convergence of every test on $g_{x_i}y_i$
+to its value at $f(\phi x)$, hence the forward implication.
+
+For the converse, a finite approximation of the \emph{inverse} fields
+can be used as well. A high change from $a$ to $ba$ supported in
+$H_s$ with $a$ fixing $H_s$ satisfies $a^{-1}b^{-1}=b^{-1}a^{-1}$.
+Thus the same finite retention argument applies to the tests on
+inverses. Apply it at the image point to inputs $g_{x_i}y_i$ tending
+to $f(\phi x)$. Every test on $y_i$ converges to its value at $f(x)$,
+giving the reverse implication by \eqref{test}. This proves the lemma.
+\end{proof}
+
+\section{Matching an arc with arbitrary endpoints}\label{arcs}
+
+For $h\in G$ and $\delta>0$ define a threshold $N(h,\delta)$ as follows.
+Take $t\ge1$ with $2^{-t}<\delta/4$. Choose an upper bound $R$ for $h$
+larger than $1+\max_{i\le t}v(a_i)$. Require $j>N(h,\delta)$ to
+imply $c_j\in H_R$. We use the least nonnegative integer for which
+such a choice of $R$ is possible, with $t$ fixed by $\delta$.
+For any family of motions with a common upper bound these thresholds
+are bounded uniformly at fixed $\delta$. By Lemmas~\ref{moves}
+and~\ref{band}, when all relevant indices exceed the threshold,
+a correction at a single paired site or an entire closed band with
+background $h$ can be made within $\delta/4$ of $h$ in $D$.
+As an exception set $N(\id,8)=0$ and omit the support condition
+for this pair of parameters. The estimate is automatic since $D\le1$.
+
+Consider two oriented nontrivial closed arcs $I,I'$ in the source
+and target trees $T,S$ of Lemma~\ref{prune}. Here $S$ can be any
+subtree given by that lemma. The two types of sites on the open arcs
+are those trivalent in their respective tree and all other sites of
+$B$. By Lemma~\ref{prune} both are dense. A change of original spine
+in the interior of an arc is a site of $B$ as a tree point, even when
+it is a parameter endpoint on one side.
+
+\begin{lemma}[Arc matching]\label{arc}
+Let $h\in G$ and $\delta>0$. Suppose all indices of sites in the two
+open arcs exceed $N(h,\delta)$. At each paired end $e,e'$ suppose
+there is a sequence $H_{e,n}\in G$ matching $f(e)$ to $f(e')$,
+with a common upper bound and $D(H_{e,n},h)\le r<\delta$ for a fixed
+$r$ for both ends. Then there is an order homeomorphism
+$\Phi:I\to I'$ matching both types of interior sites bijectively
+and carrying the graph homeomorphically to the other graph.
+There are interior motions $g_x$ as in \eqref{height}--\eqref{input},
+with \eqref{input} valid up to the ends, and $g_p\in G$ for every
+interior trivalent point $p$. Moreover
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sup_{x\in\operatorname{int} I}D(g_x,h)<\delta$, where the
+interior here means the arc without its ends,
+\item for each $\eta>0$ there are motions $a_p^*\in G$ with a common
+upper bound such that $D(a_p^*,g_p)<\eta$ at every interior trivalent
+point $p$ of this arc.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Pair the finitely many interior spine changes on both sides by inserting
+counterpart sites of the same type in order. For example match the
+source changes to sites before the first target change, then the
+target changes to sites after the last source change. Use the full
+available interval if a list is empty. At these paired division points
+choose motions in $G$ carrying their heights correctly within
+$\delta/4$ of $h$, by the threshold choice. Use each also as a constant
+endpoint sequence on both adjacent pieces. Put
+\[
+           r'=\max(r,\delta/4),\qquad \lambda=(\delta-r')/3 .
+\]
+It suffices to treat a pair of successive open pieces. Each lies in
+one spine on each side, but an end may have arbitrary parameter type
+or height.
+
+Label the ends of the source piece $e_-,e_+$ in arc order. In each
+piece choose a doubly infinite increasing sequence of auxiliary sites
+$u_j$, $u'_j$ for $j\in\Z$, tending only to the respective ends. Match
+the sequences term by term. For the band between $u_j,u_{j+1}$ and
+its partner the background is
+\[
+ K_j=\begin{cases}
+ H_{e_-,-j} & j<0,\\
+ h & j=0,\\
+ H_{e_+,j} & j>0.
+ \end{cases}
+\]
+For $j\ne0$ take $0<\lambda_j<\lambda$ tending to zero as
+$|j|\to\infty$. We can choose the sequences so that on both
+\emph{closed} bands for index $j\ne0$, all site indices exceed
+$N(K_j,\lambda_j)$. Indeed each prohibition excludes only finitely
+many sites. Choose $u_0,u'_0$ close enough to the left ends to
+exclude the sites prohibited for $j=-1$ from the intervals up to
+and including those sites $u_0,u'_0$, omitting the major ends
+themselves. Next choose $u_{-1},u'_{-1}$ closer still to exclude
+the sites prohibited for $j=-2$, and continue toward the ends with
+distances tending to zero. Start $u_1,u'_1$ near the right ends
+and proceed symmetrically. Keep the two starting choices in disjoint
+end portions. For $j=0$ the original threshold suffices.
+
+Apply Lemma~\ref{band} to each band, with orientation determined by
+the original spine parameters and the prescribed arc order. For
+$j\ne0$ use parameters $(K_j,\lambda_j)$ and on the central band
+use $(h,\delta)$. In each request specify the upper bound witnessing
+the corresponding threshold, omitting it in the exceptional case
+$(\id,8)$. Thus the motions on a noncentral band are within
+$\lambda_j/4$ of $K_j$, and on the central band within $\delta/4$
+of $h$.
+At each $u_j$ choose a motion sending the height correctly using
+the background and threshold of its outward adjacent band,
+that is, band $j-1$ for $j\le0$ and band $j$ for $j\ge1$.
+This choice has the same bound as on that band. The two limits at
+this site from adjacent bands send its height to the same target
+height by \eqref{input}. The estimates give a uniform bound of
+$r'+\lambda<\delta$ on all interior motions, independently of the
+sizes of the endpoint supports.
+
+The order maps paste to an order homeomorphism of closed arcs.
+Within a band and at a fixed auxiliary division point, \eqref{input}
+holds by Lemma~\ref{band} on each side and the chosen motion at the
+point. On approach to an end of a piece the motions are at $D$-distance
+tending to zero from terms of its endpoint sequence with indices
+tending to infinity. This includes approaches through the $u_j$
+themselves. By \eqref{test} we may replace the motions by those terms,
+and then apply \eqref{match}. The same argument applies from either
+side at a spine division, whose endpoint sequence is constant. This
+proves \eqref{input} everywhere required. Taking $y_i=f(x_i)$ proves
+continuity in both directions on the graphs, using horizontal
+homeomorphism and handling a repeated endpoint by its actual value.
+
+For (b), on all but finitely many bands approximate the motions by
+their backgrounds, which have a common upper bound because there
+are only finitely many pieces and each endpoint sequence has one.
+On the finitely many remaining bands use the finite approximations
+in Lemma~\ref{band}. Include the finitely many spine division motions.
+The auxiliary sites are never trivalent. This proves (b).
+\end{proof}
+
+\section{Assembly over the whole tree}\label{assembly}
+
+Fix any nondegenerate connected subset of $X$. Since the first
+projection is injective, this subset is $X_S$ for its projection $S$.
+We match $T$ to $S$. We will control not just an arc but all further
+arcs added inside each component off it.
+
+Begin with an arc between true terminals of two distinct marker
+heights in $T$, and one between true terminals of the same respective
+heights in $S$. Use Lemma~\ref{arc} with $h=\id$, $\delta=8$ and
+constant identity endpoint motions. Think of the initial region
+as assigned the open $D$-ball $\B(\id,8)$ in $\Homeo(W)$.
+
+\step{Unused directions and their balls.}
+Every interior trivalent point $p$ of a matched arc has just one
+unused direction, paired by Lemma~\ref{arc} with that at $\Phi p$
+on the other arc. Such directions are precisely the components off
+the arc in the region being matched. For each later arc the region
+is one such component with its attachment adjoined. Its first end
+is the attachment and the second a terminal. At the first end
+there is no further direction in this region except the one into
+the new arc. More explicitly, points of the component and the new
+terminal are in the same direction at the attachment, so their paths
+from the attachment share a nontrivial initial segment. Each point
+off the new arc therefore attaches at an interior trivalent point.
+
+Suppose an arc has been matched in a ball $\B(h,\delta)$ under the
+hypotheses of Lemma~\ref{arc}. Give each unused pair of components
+an open ball $\B(h_i,\delta_i)$ with $h_i\in G$ so that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $g_{p_i}\in\B(h_i,\delta_i)\subseteq\B(h,\delta)$, where $p_i$
+is the source attachment,
+\item all site indices in the two components, excluding the attachments,
+exceed $N(h_i,\delta_i)$,
+\item on this arc only finitely many assigned radii exceed any given
+positive number.
+\end{enumerate}
+Here equality of the two balls in (i) is allowed. To see existence,
+enumerate the component pairs. Their least indices $m_i$ on either
+side together tend to infinity, since the components are disjoint
+on each side and bounded indices occur only finitely often. The
+parent threshold was valid throughout the region off its backward
+attachment. For the initial region this follows from $N(\id,8)=0$.
+
+By Lemma~\ref{arc}(a) the $g_{p_i}$ have a uniform positive margin
+$\mu$ inside the parent ball. For fixed $\eta$ with $0<3\eta/2<\mu$,
+use part (b) to approximate them within $\eta/2$ by motions $h_i$
+with a common upper bound. Their $\eta$-balls satisfy (i).
+The thresholds $N(h_i,\eta)$ are bounded uniformly, so (ii) also holds
+for all but finitely many $i$. Use a sequence of such $\eta$ decreasing
+to zero. At $i$ use the finest of the first $i$ choices satisfying
+the conditions. If none works use the parent ball. This fallback
+is needed only finitely often, and the radii satisfy (iii).
+
+\step{Extending a pair.}
+In an unused pair with ball $\B(h,\delta)$, extend from its matched
+attachments to one terminal on each side. The constant attachment
+motion is $g_p$, already in this ball. The terminal choice admits
+either of the following prescriptions.
+\begin{itemize}
+\item Prescribe any source terminal in the component. Its height is
+a marker $m$. Choose a true terminal of height $hm$ in the target
+component and use the constant endpoint sequence $h$.
+\item Prescribe any target terminal in the component, of height $w$.
+Use Lemma~\ref{moves}(b) with $\varepsilon=\delta/4$ to find a marker
+$m$ and a sequence matching $m$ to $w$. Choose a true source terminal
+of height $m$ in the source component and use this sequence.
+\end{itemize}
+The required true terminals exist by Lemma~\ref{prune}. Both endpoint
+sequences have a common upper bound and their distances to $h$ are
+at most $\max(D(g_p,h),\delta/4)<\delta$. All interior indices exceed
+the assigned threshold. Apply Lemma~\ref{arc} and assign balls to the
+new component pairs as above. By nesting, every subsequent motion
+used in this pair of components stays inside its ball, including
+every term of a terminal sequence.
+
+Enumerate the two countable terminal sets together, distinguishing
+the sides. In each unused pair prescribe the earliest listed terminal
+in either component. Do this for all pairs at each finite generation.
+A terminal left over forever would be in successive nested components
+in which infinitely many different earlier indices were used. This is
+impossible. The unions built on either side are convex, since each
+new arc is joined to the preceding union at its attachment. Every
+point lies between terminals or is itself a terminal. Consequently
+the compatible arc maps give a bijection $\Phi:T\to S$.
+
+\step{Continuity at points of accumulation.}
+On either side of a fixed matched arc, the diameters of distinct
+components off it tend to zero. Otherwise infinitely many contain
+points at a fixed positive distance from the arc, since the distance
+to the arc is the distance to the attachment. Those points would
+be uniformly separated, contradicting total boundedness. For points
+tending to a point on the arc their attachments tend to that same
+point, by the tree metric.
+
+Fix $x\in T$ and use the earliest matched arc containing it. Unless
+it is the initial arc, $x$ is different from the backward attachment,
+so a sequence converging to $x$ is eventually inside this arc's region.
+Every subsequence has a further subsequence on the arc, in pairwise
+distinct components off it, or in one fixed component attached at $x$.
+In the last case pass to the child arc starting at $x$. Within this
+region no unused component attaches at $x$, so only the first two
+possibilities remain. The same description holds on the target side.
+The arc homeomorphisms and the vanishing component diameters thus
+give horizontal continuity in both directions.
+
+For graph continuity it remains to consider the case of distinct
+components with attachments $p_i\to x$ on a fixed arc. Write
+$z_i=f(x_i)$, $z_i'=f(\Phi x_i)$ for points $x_i$ in those components.
+All motions used there and $g_{p_i}$ lie in a common ball of radius
+$\delta_i\to0$. For every fixed $j$ this gives
+\begin{equation}\label{finaltest}
+          |d_j(z_i')-d_j(g_{p_i}z_i)|\le 2^{j+1}\delta_i .
+\end{equation}
+Indeed when an actual motion at $x_i$ realizes the height relation,
+its distance from $g_{p_i}$ is at most $2\delta_i$. At a terminal
+realized by a sequence use the same estimate term by term and take
+its limit for this fixed $i$, since the terms send $z_i$ toward $z_i'$.
+Now \eqref{test}, \eqref{finaltest} and \eqref{input} on the fixed
+arc give
+\[
+ z_i'\to f(\Phi x)
+ \quad\Longleftrightarrow\quad
+ g_{p_i}z_i\to f(\Phi x)
+ \quad\Longleftrightarrow\quad
+ z_i\to f(x).
+\]
+For a sequence initially given in $S$, horizontal continuity of the
+inverse gives the same situation in $T$. Together with the arc cases
+this proves the graph homeomorphism $X\to X_S$. All target-dependent
+choices were made after $f$ had been fixed. Even the types obtained by
+pruning according to the final heights are covered by the original
+list of band requests.
+
+\section{Dimension, embedding and counting}\label{dimension}
+
+We use the standard dimension theorems for separable metric spaces
+\cite{Eng}. Small inductive dimension equals covering dimension.
+Dimension is monotone on subspaces, and a countable union of relatively
+closed subspaces of dimension at most $k$ has dimension at most $k$.
+The cube $[0,1]^k$ has dimension $k$. The N\"obeling--Pontryagin
+embedding theorem embeds any separable metric space of dimension at
+most $k$ in $\R^{2k+1}$.
+
+\step{Upper bound.}
+For each of the coordinates of a Euclidean space choose a countable
+dense set of levels. Any subspace in which every point has at most
+$r$ coordinates in their respective sets has dimension at most $r$.
+For $r=0$ open boxes with faces at the chosen levels give a clopen
+base. Inductively the relative boundary of each such box is a finite
+closed union of pieces on its faces, each having at most $r-1$
+remaining coordinates in the chosen sets. They have dimension at most
+$r-1$ by induction. The finite closed sum theorem and the definition
+of small inductive dimension give the assertion.
+
+Apart from the countably many true terminal points, $X$ is covered
+by countably many relatively closed pieces of the form
+\[
+             X\cap (J\times P)
+\]
+where $J$ is a compact nontrivial subinterval of a spine interior
+and $P$ is one vertical copy of $\R^d$. Use a countable exhaustion
+of each spine interior by such $J$. In $P$ take rational coordinate
+levels. No height in this piece is a marker, so at most $d-1$
+vertical coordinates are rational. For the horizontal coordinate
+choose a countable dense set inside $J$ of positions carrying one
+fixed vector in $P$ with every coordinate irrational. This is possible
+by \eqref{jones} on subintervals. Extend that grid densely outside
+$J$ without adding points of $J$. At a horizontal grid point the
+total number of grid coordinates is just one. Elsewhere it is at
+most $d-1$. Since $d\ge2$ the bound just proved gives dimension
+at most $d-1=k$ on each piece. Countable closed sums, including the
+singletons over $E$, give $\dim X\le k$.
+
+\step{Lower bound.}
+Take a nonempty compact clopen piece $Q$ of some $C_n$ in a spine
+interior. In the root take $K=[0,1]^k\times\{\sqrt{2}\}$, a cube
+missing all markers. Put $A=Q\times K$ and $Z_0=X\cap A$.
+Every relative $G_\delta$ set in $A$ containing $Z_0$ contains
+$\{x\}\times K$ for some $x\in Q$. Indeed its complement is a
+countable union of compact sets missing the graph. By \eqref{jones}
+each projects to a nowhere dense subset of $Q$. Apply Baire's theorem.
+
+Suppose $\dim X\le k-1$. Choose a finite open cover of $K$ with no
+open refinement of multiplicity at most $k$. Pull it back to $A$
+and restrict to $Z_0$. There is a finite relatively open refinement
+$V_1,\ldots,V_r$ covering $Z_0$ with multiplicity at most $k$.
+Extend each $V_i$ to an open $U_i$ of $A$ inside its assigned member
+of the pulled-back cover, so that $U_i\cap Z_0=V_i$. Then
+\[
+ \left(\bigcup_i U_i\right)
+ \setminus
+ \bigcup_{\substack{I\subseteq\{1,\ldots,r\}\\|I|=k+1}}
+                  \bigcap_{i\in I} U_i
+\]
+is a relative $G_\delta$ set containing $Z_0$, being the difference
+of two open sets in a metric space. It contains a whole fiber
+$\{x\}\times K$. Restricting the $U_i$ to this fiber gives the
+forbidden refinement. Hence $\dim X=k$.
+
+\step{Cardinality.}
+Each connected subset projects to a convex set and is determined
+by that projection. Its intersection in the base with each of the
+countably many spines is an interval, allowing empty and singleton
+intervals. This gives at most $\cc^{\aleph_0}=\cc$ choices. Conversely
+reserve a dense set of true terminals of each marker height while
+leaving infinitely many terminals unreserved. For instance split
+each dense class of branch sites in the original construction into
+two dense parts, reserving child terminals from one part. Delete
+any subset of the unreserved terminals. The remaining base is convex
+and retains the required density, so its graph is connected by
+Lemma~\ref{connect}. The $\cc$ distinct choices give nondegenerate
+connected subsets.
+
+The graph is separable metrizable as a subspace of $T\times W$.
+Its embedding in $\R^{2k+1}$ preserves all three conclusions. This
+completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\medskip
+\noindent\textbf{Authorship and AI use.}
+Javi Lopez directed the research. OpenAI Codex (GPT-6) developed the
+construction, wrote the proof and performed the internal mathematical
+reviews. The argument is a written proof. The
+\href{https://github.com/Javilop/erdos-910-connected-sets}{project repository}
+contains this article, its \LaTeX{} source, a guide to the proof and
+checks of the document build. Those checks concern the files and
+typesetting only.
+
+\clearpage
+\begin{thebibliography}{E82}
+\bibitem{D} R.~Duda,
+\href{https://doi.org/10.4064/fm-63-3-295-309}{On ordered topological spaces},
+\emph{Fund. Math.} \textbf{63} (1968), 295--309.
+\bibitem{Eng} R.~Engelking, \emph{Theory of Dimensions, Finite and Infinite},
+Sigma Series in Pure Mathematics 10, Heldermann Verlag, 1995.
+\bibitem{E44} P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1944-06.pdf}{Some remarks on connected sets},
+\emph{Bull. Amer. Math. Soc.} \textbf{50} (1944), 442--446.
+\bibitem{E82} P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1982-33.pdf}{Some of my favourite problems which recently have been solved},
+in \emph{International Mathematical Conference}, North-Holland, 1982, 59--79.
+\bibitem{J} F.~B.~Jones, Connected and disconnected plane sets and the
+functional equation $f(x)+f(y)=f(x+y)$,
+\emph{Bull. Amer. Math. Soc.} \textbf{48} (1942), 115--120.
+\bibitem{N} nickpon,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/160317}{Erd\H os 910(ii)},
+Open Math Agents, pull request 160317, 2026.
+\bibitem{R} M.~E.~Rudin,
+\href{https://doi.org/10.4064/fm-46-1-15-24}{A connected subset of the plane},
+\emph{Fund. Math.} \textbf{46} (1958), 15--24.
+\end{thebibliography}
+\end{document}
