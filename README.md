@@ -27,6 +27,25 @@ The construction gives a single function on a branching tree. A point of its gra
 
 The most delicate quantifier occurs in §§4–5. All heights have to be fixed **before** anyone chooses the connected part. At a common regular level, a hypothetical reduced cycle must follow prescribed sites. At the first later level at which a point separates from its site, the parent prescriptions are still eligible. The resulting unprescribed edge contradicts the forest condition.
 
+## Removing one first-generation branch
+
+[Worked example for §§5–7](https://github.com/Javilop/erdos-910-connected-sets/blob/4ab751369a36fa6c62d61f78da441f6c0cd9c188/paper.pdf)
+
+**Pruning (§3).** Give the two original ends distinct marker heights, as permitted in §3. After $f$ is fixed, take $b$ to be the first enumerated branch site on the original spine $I=[0,1]$. Remove the component of $T\setminus\{b\}$ going into its attached child, including all descendants. Keep $b$ and call the remainder $S$. It is convex. Away from $b$ a sufficiently small neighborhood misses the removed direction. Near $b$ either surviving side contains true terminals of each marker height arbitrarily close to $b$. Thus Lemma 3 gives connectedness of $X_S$. Only $b$ changes order among surviving points, from three to two.
+
+**The first arc (§§5–6).** Match $I$ in $T$ to the same oriented spine in $S$, with $h=\mathrm{id}$, $\delta=8$, and constant identity sequences at both ends. In Lemma 7 take $r=0$, so $r'=2$, $\lambda=2$ and $N(\mathrm{id},8)=0$. There are no spine changes. Use the same auxiliary cuts $u_j=u'_j$ on both sides, with $u_0<b<u_1$, tending to the ends as in §6. All $K_j=\mathrm{id}$. For $j\ne0$ take $\lambda_j=2^{-|j|}$ and choose the cuts toward each end so the closed bands avoid indices at most $N(\mathrm{id},\lambda_j)$, as in §6.
+
+On the central band use Lemma 6 with increasing orientation and no support bound. The source types are branch and auxiliary sites. The target types are branch sites other than $b$, and auxiliary sites together with $b$. Both types remain dense (Lemma 4). The resulting map $\Phi$ necessarily sends an auxiliary site $a$ to $b$ and sends $b$ to a different branch site $b'$. No unused direction is due at $a\mapsto b$. The source child at $b$ now has a partner at $b'$.
+
+**One extension and the inverse (§7).** Retain the parent ball $\mathcal B(\mathrm{id},8)$ for this one component pair, a permitted finite exception. List the source child’s distal terminal first. For its height $m$ choose a true terminal of height $m$ in the target component at $b'$. Match the attachment-to-terminal arcs by Lemma 7 with constant motions $g_b$ and $\mathrm{id}$ at their respective ends. Here $r=2$ suffices since $D\le1$. Continue the nested-ball and earliest-terminal procedure of §7 on both sides. It exhausts the two trees. Equations (4)–(5) give graph continuity along arcs, and (6) with (1) and (5) gives it in both directions across distinct shrinking components. The inverse gives the homeomorphism
+
+$$
+X_S\longrightarrow X,\qquad (s,f(s))\longmapsto
+(\Phi^{-1}s,f(\Phi^{-1}s)).
+$$
+
+This example illustrates the construction for one pruning. The general back-and-forth and continuity arguments are in the paper.
+
 ## Prior results and scope
 
 - Erdős posed the questions in [1944, pp. 445–446](https://users.renyi.hu/~p_erdos/1944-06.pdf) and described them again in [1982, p. 77](https://users.renyi.hu/~p_erdos/1982-33.pdf). The latter attributes counterexamples under the continuum hypothesis to Mary Ellen Rudin. [Rudin's 1958 theorem, p. 15](https://doi.org/10.4064/fm-46-1-15-24) concerns countable complements. It does not state the homeomorphism conclusion.
