@@ -46,6 +46,14 @@ $$
 
 This example illustrates the construction for one pruning. The general back-and-forth and continuity arguments are in the paper.
 
+## Conventions and inverse estimates in §§4–5
+
+**A gap can have two roles.** In one provisional match keep a separate source list and target list. A commitment is attached to an ordered *pair* of corresponding gaps. Even for identical bands the two copies have separate lists. For instance, if a source site $b_j$ has target $b_l$, the source copy of $b_l$ may still need an image. Refining a given site away from previously committed sites uses only its own list. There are finitely many of them at each turn, so the mesh estimate suffices. The partner gap of a free gap is free by construction.
+
+**A word of length one.** Each template edge has two formal orientations, even if it is a loop. A reversal means following the same edge with the opposite orientation. Going round a loop once therefore gives a closed walk without backtracking, also at the cyclic join. The argument at the first separating level excludes an unprescribed loop just as it excludes a longer reduced return. The two end preparations are made before the interior turns. An unrestricted change can be needed only in a region still carrying the original background. After the first installation on a chain the clearance rule makes every subsequent correction a high one.
+
+**Finite prefixes for both directions.** Use construction order within a fixed match. For any height $A$, a cutoff $s\le A$ requires a bounded site index on at least one side. Each such site is used once per side. Take a finite prefix through all unrestricted changes and all changes with $s\le A$, enlarged to include the event at the specified point as in the proof. In a nested sequence the clearance rule puts each later cutoff above earlier cutoffs. If $a_{i+1}=b_i a_i$ is a later change then $a_i$ fixes $H_{s_i}$ pointwise. Hence $a_{i+1}^{-1}=b_i^{-1}a_i^{-1}$. Iterating, both the forward field and its inverse are obtained from the corresponding finite fields by postcompositions supported above $A$. Local stabilization gives the same conclusion on infinite chains. For any finite family of tests take $A>1+\max_i v(a_i^{\rm test})$, where $a_i^{\rm test}$ are their anchors. Lemma 2(a) makes each retained test identical on every input for the finite and limiting fields in both directions. This is the inverse argument in (5).
+
 ## Prior results and scope
 
 - Erdős posed the questions in [1944, pp. 445–446](https://users.renyi.hu/~p_erdos/1944-06.pdf) and described them again in [1982, p. 77](https://users.renyi.hu/~p_erdos/1982-33.pdf). The latter attributes counterexamples under the continuum hypothesis to Mary Ellen Rudin. [Rudin's 1958 theorem, p. 15](https://doi.org/10.4064/fm-46-1-15-24) concerns countable complements. It does not state the homeomorphism conclusion.
