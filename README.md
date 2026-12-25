@@ -64,6 +64,8 @@ This example illustrates the construction for one pruning. The general back-and-
 
 This is a written mathematical proof. It makes no claim of Lean verification, external review, or certification by any problem tracker. The paper is self-contained apart from standard background theorems. No numerical experiment or additional manuscript is required.
 
+A separate [verification guide for §§4–7](VERIFICATION-GUIDE-wndbpu.md) gives line-by-line derivations of the steps stated briefly there. It comes with Lean lemmas for the finite and algebraic steps in [`formal/`](formal/README.md) and finite numerical checks in `checks/steps/`. These are aids for a referee. The proof is the written argument.
+
 Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout.
 
 To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, run `bash checks/build.sh` with pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks. They verify the document and its reproducibility, not the mathematical argument. The distributed PDF was compiled with Tectonic. TeX engines may produce different pagination.

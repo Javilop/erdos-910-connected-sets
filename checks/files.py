@@ -7,7 +7,17 @@ import sys
 p = Path(__file__).resolve().parents[1]
 required = {"paper.pdf","paper.tex","README.md","LICENSE","LICENSE-DATA",
             ".github/workflows/check.yml","checks/build.sh","checks/files.py",
-            "CITATION.cff"}
+            "CITATION.cff","VERIFICATION-GUIDE-wndbpu.md",
+            "checks/steps/check_beta_exclusion.py",
+            "checks/steps/check_forest_walks.py","formal/FiniteSteps.lean",
+            "formal/README.md","formal/lake-manifest.json",
+            "formal/lakefile.toml","formal/lean-toolchain",
+            "formal/Axioms.lean","formal/Erdos910.lean",
+            "formal/Erdos910/Bookkeeping.lean",
+            "formal/Erdos910/Connectivity.lean",
+            "formal/Erdos910/Counting.lean","formal/Erdos910/Dimension.lean",
+            "formal/Erdos910/Forest.lean","formal/Erdos910/Tests.lean",
+            "formal/Erdos910/Transport.lean"}
 seen = set()
 for line in (p / "SHA256SUMS").read_text().splitlines():
     digest, filename = line.split("  ", 1)
