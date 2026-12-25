@@ -13,7 +13,7 @@ reviewed commit `4ab7513`. **The paper is unchanged.** This guide adds:
 - a reading order and ten key claims, K1–K10, with line ranges (§0);
 - line-by-line derivations of every step the text states briefly, D1–D33, and the Lemma 5 schedule in full, B1–B8 (§§1–4);
 - four points of exposition, G1–G4, written out in full (§5);
-- two Lean 4 libraries in `formal/`, 63 theorems with no `sorry` and only the standard axioms: the finite, order-theoretic and algebraic steps, and conditional forms of several written steps (§7);
+- two Lean 4 libraries in `formal/`, 63 theorems with no `sorry` and only the standard axioms: the finite, order-theoretic and algebraic steps, and conditional forms of several written steps (§7). These are abstract lemmas, and several are one-line facts. None mentions W, T or the Cantor levels, and none states Theorem 1 or the Formal Conjectures statements: the construction and the theorem are not formalized;
 - two numerical scripts in `checks/steps/`, each with a negative control (§8).
 
 ## Summary
@@ -22,14 +22,15 @@ reviewed commit `4ab7513`. **The paper is unchanged.** This guide adds:
   written or follows in a few lines from material already in the text. Those few lines are written out below.
 - **Four points of exposition deserve a full write-up** (§5): a gap with two roles when bands overlap (G1);
   words of length one, including orientation-reversing self-requests (G2); the commutation behind the
-  inverse fields (G3); and forcing the Lemma 5 exclusion on every letter of the word (G4). A second,
-  independent reading raised the same four. None changes the construction or a statement.
+  inverse fields (G3); and forcing the Lemma 5 exclusion on every letter of the word (G4). None changes
+  the construction or a statement.
 - **Eleven further points are terse but correct** (§6). The most useful two:
   - "fresh" in Lemma 5 must also exclude the other end of the same arrow;
   - in Lemma 6 the inverse-retention identity is needed for a whole tail of high changes, not just one.
-- **The combinatorial heart of Lemma 5(c) is machine-checked, twice.** Two independent Lean proofs derive it from the
-  freshness rule alone, for walks of any length, with no appeal to the forest picture
-  (`closed_walk_prescribed`, `closed_walk_uses_only_prescribed`).
+- **The finite-stage implication used for (c) has two separate Lean proofs.** Both derive it from the
+  freshness rule alone, for finite multigraphs and walks of any length, with no appeal to the forest picture
+  (`closed_walk_prescribed`, `closed_walk_uses_only_prescribed`). They do not prove Lemma 5(c) for the
+  construction itself; that application is the written argument.
   The level-m separation step that Lemma 6 uses to exclude loops on Z is checked too (`separated_unprescribed`).
 - **The proof is in ZFC.** Choice is used for one nonprincipal ultrafilter (l.733), for well-orderings
   of length 𝔠 (l.601–606) and for orbit representatives (l.801). CH is not used. A singular 𝔠 is handled
@@ -86,7 +87,7 @@ enter it. That is what "Initial prescriptions of unrestricted templates do not e
 - is not an end of any earlier added arrow;
 - **differs from the other end of the same arrow.**
 
-The third condition matters when a regular template maps a gap to itself, since otherwise the new arrow would be a loop. Loops are forbidden anyway (l.472). Admissible choices always exist: the order constraints from a finite monotone partial matching leave a nonempty open interval, and an open interval contains infinitely many rationals (l.478). In the forcing step both ends are fresh (l.562–563), which is stronger.
+The third condition matters when a regular template maps a gap to itself, since otherwise the new arrow would be a loop. Loops are forbidden anyway (l.472). Admissible choices always exist: the order constraints from a finite monotone partial matching leave a nonempty open interval, and an open interval contains infinitely many rationals (l.478). In the forcing step take both ends fresh **and distinct** (l.562–563). This is always possible, since each slot contains infinitely many rationals, and it implies the three conditions.
 
 **D4 (proof of (c)).** The paper contracts F and argues in a forest (l.483–489). A direct argument also works,
 and this is the one proved in Lean (`closed_walk_prescribed`). Suppose a closed walk without immediate
@@ -458,7 +459,7 @@ Both scripts use only the Python standard library (3.10 or later). The first tak
 | Script | What it shows |
 |---|---|
 | `check_forest_walks.py` | Runs the arrow process of Lemma 5 with order constraints, prescribed pairs in F, unrestricted templates, single matching tasks and forcing pairs, as in B2–B4. It checks (c) at 213 stages in two independent ways: exactly, by strongly connected components of the non-backtracking dart graph, and by brute-force enumeration of closed walks up to length 6. Twelve runs add 8,924 arrows, and no violation occurs. **Negative control:** reusing old vertices instead of fresh ones produces violations in all 12 runs. |
-| `check_beta_exclusion.py` | Works in exact rational arithmetic on 40 instances that genuinely contain a forbidden trajectory (a K-type test). For each it constructs β as in D7 and checks that β fixes the ends of Q_{s−1} and every frozen input, that the allowed prefix sets are **exactly** unchanged, and that the modified maps avoid the test. It repeats the β step for 40 repeat-type tests. It then certifies a tolerance as in D9 (the τ-thickened prefix sets miss K; tolerances from 1/200 to 1/6400 occur), forces pairs on a mesh of a third of it as in D10, and draws random monotone completions. All of them avoid the test, and their distance to the modified maps and their inverses is at most 0.32 of the tolerance, as `mesh_uniform` predicts. **Negative controls:** through a coarse mesh (1/6), 11 of 120 completions meet the test again; with pins only where the modified map equals the original, the original completion meets it in 40 of 40 instances. |
+| `check_beta_exclusion.py` | Works in exact rational arithmetic on 40 instances that genuinely contain a forbidden trajectory (a K-type test). It draws 52 such instances and skips 12 by its own filters: in some, the interval model of the nowhere dense set covers a whole cell or touches a rational cut, which cannot happen for the paper's K, since K is nowhere dense and avoids the rationals; in the others, no tolerance down to 1/6400 can be certified. For each it constructs β as in D7 and checks that β fixes the ends of Q_{s−1} and every frozen input, that the allowed prefix sets are **exactly** unchanged, and that the modified maps avoid the test. It repeats the β step for 40 repeat-type tests. It then certifies a tolerance as in D9 (the τ-thickened prefix sets miss K; tolerances from 1/200 to 1/6400 occur), forces pairs on a mesh of a third of it as in D10, and draws random monotone completions. All of them avoid the test, and their distance to the modified maps and their inverses is at most 0.32 of the tolerance, as `mesh_uniform` predicts. **Negative controls:** through a coarse mesh (1/6), 11 of 120 completions meet the test again; with pins only where the modified map equals the original, the original completion meets it in 40 of 40 instances. |
 
 These are consistency checks on finite models. The proof is the written argument.
 

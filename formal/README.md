@@ -16,7 +16,7 @@ This folder holds two Lean libraries. Neither builds the concrete spaces W and T
 - Lemma 3 in both directions, from explicit hypotheses on markers, paths and the graph test (`Connectivity`);
 - the count of 𝔠 connected subsets and the fibre lemma of the dimension lower bound in Section 8 (`Counting`, `Dimension`);
 - unique reduced transport, equivariance of the transported labels and cyclic reduction (`Transport`);
-- a second, independent proof of Lemma 5(c) from the freshness invariant (`Forest`);
+- a second, separate proof of the finite-stage implication behind Lemma 5(c), from the freshness invariant (`Forest`);
 - the comparison (1), the metric D, matching under arbitrary reindexing, (5) up to the ends of an arc and the bound (11) (`Tests`);
 - the sets A_n, ultrafilter selection and the least indices of disjoint components (`Bookkeeping`).
 
