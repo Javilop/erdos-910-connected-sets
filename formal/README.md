@@ -27,7 +27,7 @@ The pinned versions are Lean 4.36.0 and Mathlib `v4.36.0` (commit `fc4f59e`).
 ```bash
 lake exe cache get
 lake build
-lake env lean Axioms.lean
+bash ci/check.sh
 ```
 
-Both libraries were checked with `lean -DwarningAsError=true` against a prebuilt Mathlib tree at that commit. `Axioms.lean` prints the axioms of all 63 theorems. Each depends only on a subset of `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`.
+[GitHub Actions](https://github.com/Javilop/erdos-910-connected-sets/actions) runs these commands on every push to `main`, with the official Lean 4.36.0 release whose checksum is pinned in [ci/install-lean.sh](ci/install-lean.sh). The lakefile compiles with `-DwarningAsError=true`, so any warning fails the build. [ci/check.sh](ci/check.sh) then runs [ci/axioms.py](ci/axioms.py). It rejects `sorry`, `axiom` and similar keywords in the sources, elaborates `Axioms.lean` and requires all 63 reports to use at most `propext`, `Classical.choice` and `Quot.sound`, with no other output. Finally `leanchecker` replays the declarations of each of the eight proof modules in the Lean kernel. Mathlib is imported in full and comes from its cache, so its own declarations are not replayed. The workflow keeps the logs as artifacts.

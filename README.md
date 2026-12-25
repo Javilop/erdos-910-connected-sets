@@ -1,7 +1,7 @@
 # Connected Euclidean sets with a single nondegenerate connected type
 
 **Javi Lopez · December 2026**  
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Document checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
 
 For each positive integer *k*, the paper constructs in ZFC a connected subset of Euclidean space of dimension *2k* + 1. The set itself has dimension *k*. Every connected subset with at least two points is homeomorphic to the entire set, and there are exactly continuum many such subsets.
 
@@ -68,6 +68,6 @@ A separate [verification guide for §§4–7](VERIFICATION-GUIDE-wndbpu.md) give
 
 Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout.
 
-To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, run `bash checks/build.sh` with pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks. They verify the document and its reproducibility, not the mathematical argument. The distributed PDF was compiled with Tectonic. TeX engines may produce different pagination.
+To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, run `bash checks/build.sh` with pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks. They verify the document and its reproducibility, not the mathematical argument. A second job builds the Lean lemmas in `formal/` and checks their axioms and their kernel replay, as described in [formal/README.md](formal/README.md). The distributed PDF was compiled with Tectonic. TeX engines may produce different pagination.
 
 The [article and explanatory text](LICENSE-DATA) are distributed under CC BY 4.0. The [build scripts](LICENSE) use the MIT license.

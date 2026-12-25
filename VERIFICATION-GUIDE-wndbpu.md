@@ -414,7 +414,8 @@ gives persistence.
 Two libraries, 63 theorems in all. Both were compiled with `lean -DwarningAsError=true` against a prebuilt
 Mathlib tree at commit `fc4f59e` (Lean 4.36.0). `formal/Axioms.lean` prints the axioms of every theorem: each
 depends only on a subset of `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`,
-`native_decide` or `ofReduceBool`.
+`native_decide` or `ofReduceBool`. GitHub Actions repeats the build with `lake build` on every push and runs
+`formal/ci/check.sh`: the axiom reports, the keyword scan and a kernel replay of each proof module.
 
 **`FiniteSteps.lean`** (27 theorems): unconditional statements about finite walks, permutations, real
 sequences, metric balls, ultrafilters and monotone maps.

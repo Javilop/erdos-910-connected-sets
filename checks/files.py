@@ -17,7 +17,8 @@ required = {"paper.pdf","paper.tex","README.md","LICENSE","LICENSE-DATA",
             "formal/Erdos910/Connectivity.lean",
             "formal/Erdos910/Counting.lean","formal/Erdos910/Dimension.lean",
             "formal/Erdos910/Forest.lean","formal/Erdos910/Tests.lean",
-            "formal/Erdos910/Transport.lean"}
+            "formal/Erdos910/Transport.lean",
+            "formal/ci/install-lean.sh", "formal/ci/check.sh", "formal/ci/axioms.py"}
 seen = set()
 for line in (p / "SHA256SUMS").read_text().splitlines():
     digest, filename = line.split("  ", 1)
