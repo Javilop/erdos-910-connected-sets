@@ -19,7 +19,13 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
-      - run: bash checks/build.sh
+      - run: bash checks/build.sh build
+      - name: Upload the compiled article (authoritative PDF)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paper-pdf
+          path: build/paper.pdf
+          if-no-files-found: error
   formal:
     name: Lean lemmas, 63 axiom reports and kernel replay
     runs-on: ubuntu-24.04

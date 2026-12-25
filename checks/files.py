@@ -5,7 +5,7 @@ import re
 import sys
 
 p = Path(__file__).resolve().parents[1]
-required = {"paper.pdf","paper.tex","README.md","LICENSE","LICENSE-DATA",
+required = {"paper.tex","README.md","LICENSE","LICENSE-DATA",".gitignore",
             ".github/workflows/check.yml","checks/build.sh","checks/files.py",
             "CITATION.cff","VERIFICATION-GUIDE-wndbpu.md",
             "checks/steps/check_beta_exclusion.py",
@@ -33,13 +33,14 @@ s = (p / "paper.tex").read_text()
 labels = re.findall(r"\\label\{([^}]+)\}", s)
 refs = re.findall(r"\\(?:eq)?ref\{([^}]+)\}", s)
 bib = re.findall(r"\\bibitem\{([^}]+)\}", s)
-cites = re.findall(r"\\cite(?:\[[^\]]+\])?\{([^}]+)\}", s)
+cites = [k.strip() for c in re.findall(r"\\cite(?:\[[^\]]+\])?\{([^}]+)\}", s)
+         for k in c.split(",")]
 if len(set(labels)) != len(labels) or not set(refs) <= set(labels):
     sys.exit("Bad cross reference")
 if len(set(bib)) != len(bib) or set(cites) != set(bib):
     sys.exit("Unexpected bibliography")
 if r"\href{https://github.com/Javilop/erdos-910-connected-sets}" not in s:
     sys.exit("Missing project link")
-if not (p / "paper.pdf").read_bytes().startswith(b"%PDF-"):
-    sys.exit("Bad PDF header")
+if (p / "paper.pdf").exists():
+    sys.exit("paper.pdf is not tracked: CI builds it from paper.tex (artifact paper-pdf)")
 print(f"{len(seen)} hashes, {len(refs)} references and {len(bib)} citations checked.")

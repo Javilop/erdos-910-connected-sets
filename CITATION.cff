@@ -5,10 +5,10 @@ authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "1.0.0"
+version: "2.0.0"
 license: MIT
 repository-code: "https://github.com/Javilop/erdos-910-connected-sets"
-date-released: 2026-12-21
+date-released: 2026-12-25
 preferred-citation:
   type: unpublished
   title: "Connected Euclidean sets with a single nondegenerate connected type"
@@ -16,5 +16,5 @@ preferred-citation:
     - family-names: Lopez
       given-names: Javi
   year: 2026
-  url: "https://github.com/Javilop/erdos-910-connected-sets/blob/main/paper.pdf"
+  url: "https://github.com/Javilop/erdos-910-connected-sets/blob/main/paper.tex"
   license: CC-BY-4.0

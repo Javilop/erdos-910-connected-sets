@@ -1,11 +1,25 @@
 # Connected Euclidean sets with a single nondegenerate connected type
 
-**Javi Lopez · December 2026**  
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
+**Javi Lopez · December 2026 · v2, 25 December 2026**  
+[Paper v2 (PDF, CI artifact)](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-910-connected-sets/blob/7428748599f71b72e815c056b4127bff12015196/paper.pdf) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
 
 For each positive integer *k*, the paper constructs in ZFC a connected subset of Euclidean space of dimension *2k* + 1. The set itself has dimension *k*. Every connected subset with at least two points is homeomorphic to the entire set, and there are exactly continuum many such subsets.
 
 Taking *k* = 2 gives a single example in five-dimensional space for both questions. The first property already holds for the example with *k* = 1 in three-dimensional space. There is no claim of a planar example.
+
+**Version 2.** After three AI review passes, [paper.tex](paper.tex) folds the four expository points G1–G4 of the [verification guide](VERIFICATION-GUIDE-wndbpu.md) into the proof:
+* G1, Lemma 6: a gap that is both a source and a target when the two bands overlap. Commitments are attached to ordered pairs of gaps.
+* G2, Lemma 6: words of length one in the loop exclusion, including a request that pairs a band with itself in the opposite orientation.
+* G3, Lemma 6: the choice of the finite initial segment, and a one-line proof that the high changes commute with the earlier motions, which gives the inverse fields.
+* G4, Lemma 5: the exclusion neighborhood is forced on every template of the word, for the maps and their inverses.
+
+It also adds references: Tymchatyn–Yang and Lelek for the second question; Moise, Henderson, Cook and Hoehn–Oversteegen for the compact analogue; Erdős's remark on three types; Kuratowski–Sierpiński; Charatonik–Dilks; the pinned Formal Conjectures file; the lefttosolve reductions; and Yi Yu's notes on plane sets. It adds one sentence on what is new. A "Changes in v2" note at the end of the paper lists the changes. No statement, construction or numbering of theorems, lemmas, sections or equations changed. The guide's line numbers refer to v1.
+
+**Where the PDF is.** The authoritative PDF of v2 is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+* The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
+* Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
+* So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`, which now fails if a `paper.pdf` is present.
+* The v1 PDF remains at [commit 7428748](https://github.com/Javilop/erdos-910-connected-sets/blob/7428748599f71b72e815c056b4127bff12015196/paper.pdf), its last commit. It is byte-identical to the version of commit `4ab7513` that EPAD reviewed.
 
 ## What this means
 
@@ -48,6 +62,8 @@ This example illustrates the construction for one pruning. The general back-and-
 
 ## Conventions and inverse estimates in §§4–5
 
+Version 2 of the paper folds these three points into the proof of Lemma 6 (G1–G3 in the guide). They are kept here for readers of v1.
+
 **A gap can have two roles.** In one provisional match keep a separate source list and target list. A commitment is attached to an ordered *pair* of corresponding gaps. Even for identical bands the two copies have separate lists. For instance, if a source site $b_j$ has target $b_l$, the source copy of $b_l$ may still need an image. Refining a given site away from previously committed sites uses only its own list. There are finitely many of them at each turn, so the mesh estimate suffices. The partner gap of a free gap is free by construction.
 
 **A word of length one.** Each template edge has two formal orientations, even if it is a loop. A reversal means following the same edge with the opposite orientation. Going round a loop once therefore gives a closed walk without backtracking, also at the cyclic join. The argument at the first separating level excludes an unprescribed loop just as it excludes a longer reduced return. The two end preparations are made before the interior turns. An unrestricted change can be needed only in a region still carrying the original background. After the first installation on a chain the clearance rule makes every subsequent correction a high one.
@@ -57,7 +73,8 @@ This example illustrates the construction for one pruning. The general back-and-
 ## Prior results and scope
 
 - Erdős posed the questions in [1944, pp. 445–446](https://users.renyi.hu/~p_erdos/1944-06.pdf) and described them again in [1982, p. 77](https://users.renyi.hu/~p_erdos/1982-33.pdf). The latter attributes counterexamples under the continuum hypothesis to Mary Ellen Rudin. [Rudin's 1958 theorem, p. 15](https://doi.org/10.4064/fm-46-1-15-24) concerns countable complements. It does not state the homeomorphism conclusion.
-- The counting question by itself has a prior negative answer. See [R. Duda, Theorems 2 and 6](https://doi.org/10.4064/fm-63-3-295-309), and [nickpon's separate treatment of part (ii)](https://github.com/lefttosolve2/open-math-agents/pull/160317). The construction here imposes the homeomorphism property at the same time and uses no continuum hypothesis.
+- The counting question by itself has a prior negative answer. See [R. Duda, Theorems 2 and 6](https://doi.org/10.4064/fm-63-3-295-309), [Tymchatyn and Yang, Example 5.1](https://www.math.uh.edu/~hjm/Vol30-3.html), based on a construction of Lelek (1967), and [nickpon's separate treatment of part (ii)](https://github.com/lefttosolve2/open-math-agents/pull/160317), merged on 4 December 2026. The construction here imposes the homeomorphism property at the same time and uses no continuum hypothesis.
+- To our knowledge no earlier ZFC answer to the first question was known. In the plane it remains open. Yi Yu's notes ([1](https://doi.org/10.5281/zenodo.24739281), [2](https://doi.org/10.5281/zenodo.24767400)) prove positive results for restricted classes of plane sets, and [lefttosolve](https://lefttosolve.com/p/Erdos910.erdos_910.parts.i) records partial reductions with Lean proofs. For continua the question is different: the nondegenerate hereditarily equivalent plane continua are the arc and the pseudo-arc ([Hoehn–Oversteegen](https://doi.org/10.1016/j.aim.2020.107131)).
 - For the precise distinction between the two questions and the conditional countable-complement theorem see [Formal Conjectures, 910.lean](https://github.com/google-deepmind/formal-conjectures/blob/d8c875bc4282592426f1349468c5efd4c87c9db6/FormalConjectures/ErdosProblems/910.lean). The second question uses the dimension of the set itself.
 
 ## Verification and attribution
@@ -66,8 +83,8 @@ This is a written mathematical proof. It makes no claim of Lean verification, ex
 
 A separate [verification guide for §§4–7](VERIFICATION-GUIDE-wndbpu.md) gives line-by-line derivations of the steps stated briefly there. It comes with Lean lemmas for the finite and algebraic steps in [`formal/`](formal/README.md) and finite numerical checks in `checks/steps/`. These are aids for a referee. The proof is the written argument.
 
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout. Anthropic Claude prepared the verification guide, the Lean lemmas in `formal/` and their GitHub Actions job, and the finite checks in `checks/steps/`.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout. Anthropic Claude prepared the verification guide, the Lean lemmas in `formal/` and their GitHub Actions job, and the finite checks in `checks/steps/`. Claude also prepared v2 of the article from three AI review passes.
 
-To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, run `bash checks/build.sh` with pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks. They verify the document and its reproducibility, not the mathematical argument. A second job builds the Lean lemmas in `formal/` and checks their axioms and their kernel replay, as described in [formal/README.md](formal/README.md). The distributed PDF was compiled with Tectonic. TeX engines may produce different pagination.
+To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, with the result copied to `build/paper.pdf`, run `bash checks/build.sh` with Tectonic or pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks and uploads the PDF as the `paper-pdf` artifact. They verify the document and its reproducibility, not the mathematical argument. A second job builds the Lean lemmas in `formal/` and checks their axioms and their kernel replay, as described in [formal/README.md](formal/README.md). The v1 PDF was compiled with Tectonic, and the v2 artifact with pdfLaTeX. TeX engines may produce different pagination.
 
 The [article and explanatory text](LICENSE-DATA) are distributed under CC BY 4.0. The [build scripts](LICENSE) use the MIT license.

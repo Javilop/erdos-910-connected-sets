@@ -37,7 +37,8 @@
 \begin{document}
 {\noindent\fontsize{21}{24}\selectfont\bfseries\color{ink}Connected Euclidean sets with a single\\ nondegenerate connected type\par}
 \medskip
-{\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad December 2026\par}
+{\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad December 2026,
+revised 25 December 2026 (v2)\par}
 \medskip
 \begin{abstract}
 For each positive integer $k$ we construct in ZFC a connected subset of
@@ -71,10 +72,20 @@ a nondegenerate connected subset of a different homeomorphism type
 \cite[p.~445]{E44}. His second question concerned the number of connected
 subsets in dimension greater than one, asking for $2^{\cc}$ in
 \cite[p.~446]{E44} and for strictly more than $\cc$ in \cite[p.~77]{E82}.
-These are the two questions grouped as \href{https://www.erdosproblems.com/910}{problem 910}.
+These are the two questions grouped as \href{https://www.erdosproblems.com/910}{problem 910},
+and \cite{FC} states both formally.
 All connected subsets count, including those that are not relatively closed.
-In particular the first question differs from the corresponding question
-about subcontinua of a continuum.
+Erd\H os also observed that every connected Euclidean set known to him
+had at least three types of nondegenerate connected subsets, a number
+attained by the arc \cite[p.~445]{E44}. The sets of Theorem~\ref{main}
+have one type.
+The first question differs from the corresponding question
+about subcontinua of a continuum. A continuum homeomorphic to each of
+its nondegenerate subcontinua is called hereditarily equivalent.
+The pseudo-arc of Moise is an example \cite{Mo}. A decomposable one is an
+arc \cite{He}, each one is tree-like \cite{Co}, and in the plane the arc
+and the pseudo-arc are the only nondegenerate ones \cite{HO}. These
+results concern compact spaces and do not apply here.
 
 Erd\H os \cite[p.~77]{E82} attributes counterexamples under the continuum
 hypothesis to M.~E.~Rudin. The theorem stated in \cite[p.~15]{R} gives
@@ -84,9 +95,18 @@ homeomorphism assertion. The cardinality conclusion alone already
 follows from Duda \cite[Theorems 2 and 6]{D}. Indeed the connected graph
 of dimension two in his construction projects continuously and
 injectively onto an interval, so each connected subset is determined
-by an interval. See also the separate treatment of the second question
-in \cite{N}. Our purpose is to obtain the homeomorphism property in
+by an interval. Example~5.1 of Tymchatyn and Yang \cite{TY}, based on
+a construction of Lelek \cite{Le}, gives connected graphs of this kind
+in every finite dimension. See also the separate treatment of the second
+question in \cite{N}. Our purpose is to obtain the homeomorphism property in
 ZFC, together with the dimension and counting conclusions in one example.
+To our knowledge no earlier ZFC answer to the first question was known.
+Here it is answered for $k=1$ in $\R^3$, and both questions are answered
+together for $k=2$ in $\R^5$, whereas the second question alone already
+had the classical answer of Duda. In the plane the first question remains
+open. Positive results for restricted classes of plane sets are
+in \cite{Y1,Y2}, and partial reductions of the first question with Lean
+proofs are recorded in \cite{LTS}.
 
 \step{Outline.}
 Fix $d=k+1\ge2$. The vertical space $W$ consists of copies of $\R^d$
@@ -100,7 +120,9 @@ We construct a function $f:T\to W$ and write
 We will eventually embed $X$ in Euclidean space. The projection of a
 connected $X_S$ is a convex subtree. We arrange that its true terminals
 of each height in $M$ must be dense in it. Conversely these conditions
-force connectedness. The mechanism is a graph intersection condition,
+force connectedness. Connected graphs and punctiform connected sets
+were already studied by Kuratowski and Sierpi\'nski \cite{KS}.
+The mechanism here is a graph intersection condition,
 in the tradition of Jones \cite{J}, imposed on a sequence of Cantor sets.
 
 The difficulty is to make the \emph{same} graph work for every possible
@@ -556,16 +578,24 @@ their inverses on the closed hulls. Otherwise a convergent subsequence
 of the constrained positions, including the final position in its
 compact hull, would give a forbidden path for the modified maps.
 To force this neighborhood, add finitely many interior rational arrows
-near their graphs. More explicitly, subdivide between frozen pairs
+near the graphs of \emph{all} the templates occurring in the word, not
+only near the graph of $u\beta$. This is needed because every other
+letter is represented here by a temporary completion, which is now
+discarded. Its final map is constrained only by the finite data retained
+at this stage. The word may use a template in either orientation, so
+each map and its inverse must be controlled. The following mesh does
+both. More explicitly, on each of these finitely many templates
+subdivide between frozen pairs
 using points so fine that consecutive inputs and consecutive outputs
 have differences smaller than one third the required tolerance, using
 also the hull endpoints. Perturb each new pair slightly to rational
-positions in the same orders, with both vertices fresh for each new
-pair. All consecutive spacings in both coordinates can be kept below
+positions in the same orders, with two distinct fresh vertices for
+each new pair. All consecutive spacings in both coordinates can be kept below
 half the tolerance, with errors at each mesh point arbitrarily small.
-Monotonicity then keeps every completion and its inverse within the
-required tolerance. Fresh vertices preserve the forest. This completes
-one exclusion task.
+Monotonicity then keeps every completion of each of these templates,
+and its inverse, within the required tolerance of the modified or
+temporary map and its inverse. Fresh vertices preserve the forest.
+This completes one exclusion task.
 
 After all tasks the rational matchings are total in both directions
 and lift as described above. No cycle forbidden by the forest can
@@ -688,6 +718,22 @@ unrestricted template with the indicated child prescription.
 An uncommitted whole gap always uses a regular template with no
 prescription.
 
+The two bands of a request may overlap or coincide. Then one gap can
+occur twice in a match, once as a source gap and once as a target gap,
+with different partners. We therefore keep separate source and target
+lists and attach every commitment to an ordered pair of matched gaps.
+A gap carries a commitment, or is free, always with respect to the
+role under consideration. In its source role a gap $\gamma$ is refined
+by the template on the pair $(\gamma,\gamma')$ formed with its partner,
+and in its target role by the template on the pair $(\gamma'',\gamma)$
+formed with the source gap matched to it. These are different
+templates, so their prescriptions cannot conflict. Even for identical
+bands the two copies of a gap have separate lists. For instance, if a
+source site $b_j$ is committed to $b_l$, the source copy of $b_l$ may
+still need an image. Since commitments are recorded on pairs, the
+partner of a free gap is free. Likewise the motions chosen below belong
+to matched pairs.
+
 \step{Choosing the vertical motions during refinement.}
 Each open gap inherits the current motion of its parent, initially
 $h$. This motion is used on its next template unless the following
@@ -741,8 +787,9 @@ During a turn the active match deals with its next task. If the site
 is still uncommitted, refine until it lies in a whole gap free of
 commitments. This takes finitely many levels, since there are finitely
 many prior commitments and the site differs from their sites on its
-side. Choose a counterpart of the correct type in the corresponding
-free gap, using density. Make the commitment and refine enough to
+side. Only the list of its own side is used here, and that list is
+finite at every turn. Choose a counterpart of the correct type in the
+corresponding free gap, using density. Make the commitment and refine enough to
 complete the vertical installation and ensure that both sites belong
 to the finite lists $A_n$ from then on. Even for a task already met,
 advance at least one level. Throughout these finitely many levels
@@ -785,7 +832,8 @@ template in opposite senses, hence the same request in opposite
 senses. Consequently Lemma~\ref{template}(c) forces every traversed
 arrow to be prescribed. At each visited point the incident commitments
 refer to the same site, since the sites of $A_n$ are already separated
-in the parent gaps.
+in the parent gaps. This holds even when the two incident commitments
+belong to different roles of the gap.
 
 None of the visited points equals its designated site. Let $m>n$
 be the first later level at which any of these points is in a gap
@@ -797,6 +845,25 @@ still distinguish the tags. We again have a closed walk without
 immediate backtracking, but now at least one edge is unprescribed
 because one child differs from the unique prescribed child of its
 parent. This contradicts Lemma~\ref{template}(c).
+
+Words of length one are included. Each arrow has two formal
+orientations, even when it is a loop, and an immediate reversal means
+following the same arrow twice in succession with opposite orientations.
+Going once round a loop is therefore a closed walk without immediate
+backtracking, also at the cyclic join. Explicitly, suppose that a single
+request fixes $x\in Z$. At level $n$ the $n$-gap of $x$ is sent to
+itself by a prescribed arrow. Thus it is the common $n$-gap of the two
+sites of a commitment $b_j\mapsto b_l$. Both lie in $A_n$ and in one
+$(n-1)$-gap, so $j=l$. Since $x\ne b_j$, there is a first level $m>n$
+at which $x$ and $b_j$ lie in different gaps. Their common
+$(m-1)$-gap still carries the commitment $b_j\mapsto b_j$, so its
+template at level $m$ is regular and prescribes only the pair of
+$m$-gaps of $b_j$. It sends the $m$-gap of $x$ to itself by an
+unprescribed arrow. This loop is forbidden by
+Lemma~\ref{template}(c). In particular, if a request pairs a band with
+itself in the opposite orientation, the unique fixed point of the
+decreasing map $\phi$ is not in $Z$. It lies in some $C_n$, or it is a
+site of $B$ committed to itself.
 
 Choose a representative in each orbit of $Z$ and assign it an
 arbitrary value in $L\setminus M$. Transport by the restrictions
@@ -828,9 +895,24 @@ For any finite list of initial tests $d_i$ only finitely many
 installations anywhere in the band need be retained. Indeed all
 sufficiently high corrections leave those tests unchanged on every
 input by Lemma~\ref{moves}(a), and only finitely many corrections
-have a cutoff below any fixed number. A finite initial segment through
-all relevant changes therefore gives the stated uniform approximation
-by a finite-valued field.
+have a cutoff below any fixed number. In detail, fix $A>1+\max_i v(a_i)$
+over the anchors $a_i$ of these tests. A cutoff $s\le A$ requires a
+bounded site index on at least one side, and each site is used once on
+each side. So only finitely many changes have cutoff at most $A$, and
+only finitely many are unrestricted. Take the initial segment of the
+installations of the retained match, in construction order, through
+all of these changes. Along a chain construction order is the order of
+the chain, so on each chain the omitted changes form a tail. Let $a$ be
+the motion just before the first omitted change on a chain and let
+$s>A$ be its cutoff. Then $a$ fixes $H_s$ pointwise, and every later
+change on the chain is the identity off $H_s$, since the cutoffs
+increase. Now $a$ maps the complement of $H_s$ onto itself, so every
+later motion on the chain agrees with $a$ off $H_s$, and so does the
+limit by local stabilization. Hence the final motion is $ba$ for a
+homeomorphism $b$ that is the identity off $H_s$, and $b$ leaves the
+chosen tests unchanged on every input by Lemma~\ref{moves}(a).
+This finite initial segment therefore gives the stated uniform
+approximation by a finite-valued field.
 
 Finally fix $x$ in the closed band. Enlarge that finite initial segment
 to include the matching of $x$ if it belongs to a level, its installation
@@ -847,11 +929,17 @@ If $y_i\to f(x)$ this proves convergence of every test on $g_{x_i}y_i$
 to its value at $f(\phi x)$, hence the forward implication.
 
 For the converse, a finite approximation of the \emph{inverse} fields
-can be used as well. A high change from $a$ to $ba$ supported in
-$H_s$ with $a$ fixing $H_s$ satisfies $a^{-1}b^{-1}=b^{-1}a^{-1}$.
-Thus the same finite retention argument applies to the tests on
-inverses. Apply it at the image point to inputs $g_{x_i}y_i$ tending
-to $f(\phi x)$. Every test on $y_i$ converges to its value at $f(x)$,
+can be used as well. Let $a$ fix $H_s$ pointwise and let $b$ be a
+homeomorphism that is the identity off $H_s$. Then $ab=ba$. Indeed $a$
+maps the complement of $H_s$ onto itself and $b$ maps $H_s$ onto itself,
+each being a bijection fixing the other set pointwise. Thus
+$aby=by=bay$ for $y\in H_s$, and $bay=ay=aby$ otherwise. Hence
+$(ba)^{-1}=a^{-1}b^{-1}=b^{-1}a^{-1}$, where $b^{-1}$ is again the
+identity off $H_s$. By the preceding description of the final motions,
+the inverse field is obtained from the finite inverse field by
+postcomposition with such motions $b^{-1}$. Thus the same finite
+retention argument applies to the tests on inverses. Apply it at the
+image point to inputs $g_{x_i}y_i$ tending to $f(\phi x)$. Every test on $y_i$ converges to its value at $f(x)$,
 giving the reverse implication by \eqref{test}. This proves the lemma.
 \end{proof}
 
@@ -982,7 +1070,10 @@ The auxiliary sites are never trivalent. This proves (b).
 Fix any nondegenerate connected subset of $X$. Since the first
 projection is injective, this subset is $X_S$ for its projection $S$.
 We match $T$ to $S$. We will control not just an arc but all further
-arcs added inside each component off it.
+arcs added inside each component off it. The horizontal part of this
+back-and-forth is a noncompact relative of the characterization of the
+Wa\.zewski dendrites by arcwise dense branch points of prescribed
+orders \cite{CD}.
 
 Begin with an arc between true terminals of two distinct marker
 heights in $T$, and one between true terminals of the same respective
@@ -1199,14 +1290,54 @@ completes the proof of Theorem~\ref{main}. \hfill$\square$
 \noindent\textbf{Authorship and AI use.}
 Javi Lopez directed the research. OpenAI Codex (GPT-6) developed the
 construction, wrote the proof and performed the internal mathematical
-reviews. The argument is a written proof. The
+reviews. Anthropic Claude prepared version~2 from AI review passes,
+including the completions listed below. The argument is a written
+proof. The
 \href{https://github.com/Javilop/erdos-910-connected-sets}{project repository}
-contains this article, its \LaTeX{} source, a guide to the proof and
-checks of the document build. Those checks concern the files and
-typesetting only.
+contains the \LaTeX{} source of this article, a guide to the proof and
+checks of the document build, which also produce the PDF. Those checks
+concern the files and typesetting only.
+
+\section*{Changes in v2}
+Version~1 is dated 21 December 2026 (repository commit
+\texttt{4ab7513}). Version~2 makes the following changes. They come
+from AI review passes by Anthropic Claude and are written out at more
+length in the verification guide in the repository, whose line numbers
+refer to version~1.
+\begin{itemize}
+\item Lemma~\ref{template}, forcing one exclusion. The uniform
+neighborhood is forced on every template occurring in the word, for the
+maps and their inverses, with two distinct fresh vertices for each new
+pair.
+\item Lemma~\ref{band}, refining one match. Commitments are attached to
+ordered pairs of matched gaps, with separate source and target lists,
+so a gap can serve both as a source and as a target when the two bands
+overlap. The loop exclusion notes that this does not affect it.
+\item Lemma~\ref{band}, excluding loops. Words of length one are treated
+explicitly, including a request that pairs a band with itself in the
+opposite orientation.
+\item Lemma~\ref{band}, limits of motions. The finite initial segment is
+specified, and the commutation of a motion fixing $H_s$ pointwise with
+a homeomorphism that is the identity off $H_s$ is proved. This gives
+the inverse fields.
+\item References. Section~1 now cites \cite{TY,Le} for the second
+question, \cite{Mo,He,Co,HO} for hereditarily equivalent continua, the remark on three types in
+\cite{E44}, \cite{KS}, the formal statement \cite{FC}, and
+\cite{Y1,Y2,LTS} for the first question, with a sentence on what is
+new. Section~\ref{assembly} cites \cite{CD}. The merge date of \cite{N}
+is given.
+\end{itemize}
+No statement, construction, or theorem, lemma, section or equation
+number is changed. The reference list is renumbered.
 
 \clearpage
 \begin{thebibliography}{E82}
+\bibitem{CD} W.~J.~Charatonik and A.~Dilks,
+\href{https://doi.org/10.1016/0166-8641(94)90038-8}{On self-homeomorphic spaces},
+\emph{Topology Appl.} \textbf{55} (1994), 215--238.
+\bibitem{Co} H.~Cook,
+\href{https://doi.org/10.4064/fm-68-2-203-205}{Tree-likeness of hereditarily equivalent continua},
+\emph{Fund. Math.} \textbf{68} (1970), 203--205.
 \bibitem{D} R.~Duda,
 \href{https://doi.org/10.4064/fm-63-3-295-309}{On ordered topological spaces},
 \emph{Fund. Math.} \textbf{63} (1968), 295--309.
@@ -1218,14 +1349,46 @@ Sigma Series in Pure Mathematics 10, Heldermann Verlag, 1995.
 \bibitem{E82} P.~Erd\H os,
 \href{https://users.renyi.hu/~p_erdos/1982-33.pdf}{Some of my favourite problems which recently have been solved},
 in \emph{International Mathematical Conference}, North-Holland, 1982, 59--79.
+\bibitem{FC} Google DeepMind,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/d8c875bc4282592426f1349468c5efd4c87c9db6/FormalConjectures/ErdosProblems/910.lean}{Formal Conjectures, Erd\H os problem 910},
+file \nolinkurl{FormalConjectures/ErdosProblems/910.lean} at commit
+\texttt{d8c875b}, 25 December 2026.
+\bibitem{He} G.~W.~Henderson,
+\href{https://doi.org/10.2307/1970224}{Proof that every compact decomposable continuum which is topologically equivalent to each of its nondegenerate subcontinua is an arc},
+\emph{Ann. of Math. (2)} \textbf{72} (1960), 421--428.
+\bibitem{HO} L.~C.~Hoehn and L.~G.~Oversteegen,
+\href{https://doi.org/10.1016/j.aim.2020.107131}{A complete classification of hereditarily equivalent plane continua},
+\emph{Adv. Math.} \textbf{368} (2020), 107131, arXiv:1812.08846.
 \bibitem{J} F.~B.~Jones, Connected and disconnected plane sets and the
 functional equation $f(x)+f(y)=f(x+y)$,
 \emph{Bull. Amer. Math. Soc.} \textbf{48} (1942), 115--120.
+\bibitem{KS} C.~Kuratowski and W.~Sierpi\'nski,
+\href{https://doi.org/10.4064/fm-3-1-303-313}{Les fonctions de classe~1 et les ensembles connexes punctiformes},
+\emph{Fund. Math.} \textbf{3} (1922), 303--313.
+\bibitem{LTS} Left to Solve,
+\href{https://lefttosolve.com/p/Erdos910.erdos_910.parts.i}{Erd\H os problem 910, part (i)},
+reductions with Lean proofs in Open Math Agents, including pull
+requests 128715 and 171816, accessed 25 December 2026.
+\bibitem{Le} A.~Lelek, On the Knaster totally disconnected sets,
+\emph{Bull. Acad. Polon. Sci. S\'er. Sci. Math. Astronom. Phys.}
+\textbf{15} (1967), 81--83.
+\bibitem{Mo} E.~E.~Moise,
+\href{https://doi.org/10.1090/S0002-9947-1948-0025733-4}{An indecomposable plane continuum which is homeomorphic to each of its nondegenerate subcontinua},
+\emph{Trans. Amer. Math. Soc.} \textbf{63} (1948), 581--594.
 \bibitem{N} nickpon,
 \href{https://github.com/lefttosolve2/open-math-agents/pull/160317}{Erd\H os 910(ii)},
-Open Math Agents, pull request 160317, 2026.
+Open Math Agents, pull request 160317, merged 4 December 2026.
 \bibitem{R} M.~E.~Rudin,
 \href{https://doi.org/10.4064/fm-46-1-15-24}{A connected subset of the plane},
 \emph{Fund. Math.} \textbf{46} (1958), 15--24.
+\bibitem{TY} E.~D.~Tymchatyn and C.-C.~Yang,
+\href{https://www.math.uh.edu/~hjm/Vol30-3.html}{Characterizing spaces by disconnection properties},
+\emph{Houston J. Math.} \textbf{30} (2004), 723--744.
+\bibitem{Y1} Y.~Yu,
+\href{https://doi.org/10.5281/zenodo.24739281}{Erd\H os's problem holds for connected plane sets with somewhere-dense singleton-fiber levels in orthogonal projection},
+preprint, Zenodo, 2 December 2026.
+\bibitem{Y2} Y.~Yu,
+\href{https://doi.org/10.5281/zenodo.24767400}{Erd\H os Problem 910(i) holds for connected plane sets with densely bounded projection fibers},
+preprint, Zenodo, 3 December 2026.
 \end{thebibliography}
 \end{document}

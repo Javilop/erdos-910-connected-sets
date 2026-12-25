@@ -7,8 +7,9 @@ These are Lemma 5 (simultaneous maps on the Cantor levels), Lemma 6 (band matchi
 X → X_S for every nondegenerate connected subset, which is all of part (i). The review checked
 Sections 2, 3 and 8.
 
-Line numbers refer to `paper.tex` at the current commit. The file is byte-identical to the
-reviewed commit `4ab7513`. **The paper is unchanged.** This guide adds:
+**Line numbers refer to version 1 of the paper,** [`paper.tex` at the reviewed commit `4ab7513`](https://github.com/Javilop/erdos-910-connected-sets/blob/4ab751369a36fa6c62d61f78da441f6c0cd9c188/paper.tex),
+which was unchanged through commit `7428748`. Version 2 of `paper.tex` folds G1–G4 (§5) into the proof and adds
+references. It keeps all theorem, lemma, section and equation numbers, but its line numbers differ. This guide adds:
 
 - a reading order and ten key claims, K1–K10, with line ranges (§0);
 - line-by-line derivations of every step the text states briefly, D1–D33, and the Lemma 5 schedule in full, B1–B8 (§§1–4);
@@ -354,7 +355,7 @@ the two equivalences displayed at l.1100–1104.
 any target is chosen. The types induced by an arbitrary pruning S are among them, so every nondegenerate
 connected subset is covered.
 
-## 5. Four points of exposition, written out (paper unchanged)
+## 5. Four points of exposition, written out (folded into version 2 of the paper)
 
 **G1. A gap with two roles (l.679–689, l.740–747).** The source and target bands of one request may overlap or
 coincide. This is common, since S ⊆ T shares spines with T. A gap γ can then be a source gap paired with φ(γ)
@@ -365,7 +366,7 @@ and also a target gap paired with φ^{−1}(γ).
 - **Freedom after finitely many levels.** Refining a site until its gap is free (l.742–745) uses only the list of its own role. That list is finite at every turn, so the mesh argument still applies. The partner of a free gap is free, because commitments are recorded on pairs.
 - **The loop exclusion is unaffected.** At a visited point the two incident commitments may come from different roles, but both name sites of A_n in the same (n−1)-gap, so the sites are equal (D18.5).
 
-The README states this convention under "A gap can have two roles".
+The README states this convention under "A gap can have two roles". Version 2 states it in the proof of Lemma 6, after the rules for commitments.
 
 **G2. Words of length one (l.766–799).**
 - **(a) A loop.** Suppose a single request r and a point x ∈ Z satisfy φ_r(x) = x.
@@ -377,7 +378,7 @@ The README states this convention under "A gap can have two roles".
   - This agrees with the mechanism. On a self-paired whole gap refined by a regular template, a fixed internal gap would be a loop arrow. By (c) it must be prescribed, so it is the child gap of a self-commitment; otherwise the fixed point of that template lies in C_n.
   - Every self-paired whole gap containing x* is eventually refined by regular templates. A committed chain becomes eligible. If its two committed sites are distinct, x* cannot stay in the gap of b_j once b_j and b_l separate, since that gap is then paired with a different one. So x* passes to a free, self-paired child, which uses regular templates (l.682–689).
 
-The paper does not treat this case separately. Nothing in it changes.
+Version 1 does not treat this case separately. Version 2 adds (a) and the conclusion of (b) after the loop exclusion of Lemma 6.
 
 **G3. The commutation behind the inverse fields (l.849–852).** Let a fix H_s pointwise, and let b be the identity off H_s.
 - If y ∈ H_s, then by ∈ H_s: b is a bijection fixing the complement pointwise, so it maps H_s onto H_s. Hence a(by) = by = b(ay).
@@ -465,7 +466,7 @@ These are consistency checks on finite models. The proof is the written argument
 
 ## 9. Limits
 
-- **The paper is unchanged.** The points in §§5–6 are completions, not corrections.
+- **Version 2 of the paper folds in the points of §5** and changes no statement or construction. The points in §§5–6 are completions, not corrections.
 - **Not machine-checked:** the topological and transfinite parts listed at the end of §7.
 - **No independent human peer review** of this guide is claimed.
 
