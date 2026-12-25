@@ -5,7 +5,7 @@ authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "2.0.0"
+version: "2.1.0"
 license: MIT
 repository-code: "https://github.com/Javilop/erdos-910-connected-sets"
 date-released: 2026-12-25

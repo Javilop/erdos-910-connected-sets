@@ -7,7 +7,7 @@ import sys
 p = Path(__file__).resolve().parents[1]
 required = {"paper.tex","README.md","LICENSE","LICENSE-DATA",".gitignore",
             ".github/workflows/check.yml","checks/build.sh","checks/files.py",
-            "CITATION.cff","VERIFICATION-GUIDE-wndbpu.md",
+            "CITATION.cff","VERIFICATION-GUIDE-wndbpu.md","REVIEW-NOTES.md",
             "checks/steps/check_beta_exclusion.py",
             "checks/steps/check_forest_walks.py","formal/FiniteSteps.lean",
             "formal/README.md","formal/lake-manifest.json",

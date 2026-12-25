@@ -1,11 +1,16 @@
 # Connected Euclidean sets with a single nondegenerate connected type
 
-**Javi Lopez · December 2026 · v2, 25 December 2026**  
-[Paper v2 (PDF, CI artifact)](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-910-connected-sets/blob/7428748599f71b72e815c056b4127bff12015196/paper.pdf) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
+**Javi Lopez · December 2026 · v2.1, 25 December 2026**  
+[Paper v2.1 (PDF, CI artifact)](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-910-connected-sets/blob/7428748599f71b72e815c056b4127bff12015196/paper.pdf) · [Review notes](REVIEW-NOTES.md) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
 
 For each positive integer *k*, the paper constructs in ZFC a connected subset of Euclidean space of dimension *2k* + 1. The set itself has dimension *k*. Every connected subset with at least two points is homeomorphic to the entire set, and there are exactly continuum many such subsets.
 
 Taking *k* = 2 gives a single example in five-dimensional space for both questions. The first property already holds for the example with *k* = 1 in three-dimensional space. There is no claim of a planar example.
+
+**Status.**
+* The [erdosproblems.com](https://www.erdosproblems.com/910) database lists Problem 910 as disproved (entry last updated on 31 August 2025). That label follows Erdős's 1982 report of counterexamples by M. E. Rudin under the continuum hypothesis. To our knowledge no proof that such a set has the homeomorphism property was ever written out: Rudin's 1958 theorem gives a connected plane set whose nondegenerate connected subsets have countable complement, and it does not state that they are homeomorphic to the set.
+* This repository gives, to our knowledge, the first written proof in ZFC that part (i) fails. The example with *k* = 1 lies in ℝ³, and the example with *k* = 2 in ℝ⁵ answers both parts at once. If the proof is confirmed, this is the step that moves the Formal Conjectures statement `erdos_910.parts.i`, now tagged `research open`, to solved (in the negative).
+* Part (ii) alone already had a classical negative answer: Duda (1968) and Tymchatyn–Yang (2004). What is new is part (i), obtained here in the same example as part (ii) when *k* = 2.
 
 **Version 2.** After three AI review passes, [paper.tex](paper.tex) folds the four expository points G1–G4 of the [verification guide](VERIFICATION-GUIDE-wndbpu.md) into the proof:
 * G1, Lemma 6: a gap that is both a source and a target when the two bands overlap. Commitments are attached to ordered pairs of gaps.
@@ -15,7 +20,16 @@ Taking *k* = 2 gives a single example in five-dimensional space for both questio
 
 It also adds references: Tymchatyn–Yang and Lelek for the second question; Moise, Henderson, Cook and Hoehn–Oversteegen for the compact analogue; Erdős's remark on three types; Kuratowski–Sierpiński; Charatonik–Dilks; the pinned Formal Conjectures file; the lefttosolve reductions; and Yi Yu's notes on plane sets. It adds one sentence on what is new. A "Changes in v2" note at the end of the paper lists the changes. No statement, construction or numbering of theorems, lemmas, sections or equations changed. The guide's line numbers refer to v1.
 
-**Where the PDF is.** The authoritative PDF of v2 is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+**Version 2.1.** A review of the paper alone and an adversarial red-team review, both by AI, found no error. Version 2.1 writes out the short steps they flagged, again with no change to any statement, construction or numbering:
+* §2: why a local translation permutes rational vectors (the inverse of each affine piece is rational);
+* Lemma 3: why the middle region left by the two cuts stays in the given open set;
+* Lemma 5: density of the gap images in the interval coordinates; a fresh end must differ from the other end of its arrow; unique reduced transport from an old point, by free reduction;
+* Lemma 6: why the sets *A<sub>n</sub>* increase; definitions of whole and truncated gaps, of a pair of gaps carrying a commitment (a symmetric relation), and of active and passive levels; unique transport on the residual set *Z*; installed gaps never share an endpoint, so each break has two adjacent motions, both fixing its height;
+* Lemma 7: splitting a sequence into finitely many parts; §7: distinct components have distinct attachments; §8: the dimension induction runs over all Euclidean spaces.
+
+The "Changes in v2 and v2.1" note at the end of the paper lists these. [REVIEW-NOTES.md](REVIEW-NOTES.md) records the attacks that were tried and the answers.
+
+**Where the PDF is.** The authoritative PDF of the current version (v2.1) is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
 * The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
 * Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
 * So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`, which now fails if a `paper.pdf` is present.
@@ -81,9 +95,11 @@ Version 2 of the paper folds these three points into the proof of Lemma 6 (G1–
 
 This is a written mathematical proof. It makes no claim of Lean verification, external review, or certification by any problem tracker. The paper is self-contained apart from standard background theorems. No numerical experiment or additional manuscript is required.
 
+Six independent AI review passes and an AI red-team pass found no mathematical error; the expository gaps they flagged are written out in v2 and v2.1 (see [REVIEW-NOTES.md](REVIEW-NOTES.md)). A human topologist's reading of the forcing paragraph in the proof of Lemma 5 and of the two-match scheduling in Lemma 6 would be very welcome.
+
 A separate [verification guide for §§4–7](VERIFICATION-GUIDE-wndbpu.md) gives line-by-line derivations of the steps stated briefly there. It comes with Lean lemmas for the finite and algebraic steps in [`formal/`](formal/README.md) and finite numerical checks in `checks/steps/`. These are aids for a referee. The proof is the written argument.
 
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout. Anthropic Claude prepared the verification guide, the Lean lemmas in `formal/` and their GitHub Actions job, and the finite checks in `checks/steps/`. Claude also prepared v2 of the article from three AI review passes.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout. Anthropic Claude prepared the verification guide, the Lean lemmas in `formal/` and their GitHub Actions job, and the finite checks in `checks/steps/`. Claude also prepared v2 of the article from three AI review passes, v2.1 from a review of the paper alone and a red-team pass, and the review notes.
 
 To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, with the result copied to `build/paper.pdf`, run `bash checks/build.sh` with Tectonic or pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks and uploads the PDF as the `paper-pdf` artifact. They verify the document and its reproducibility, not the mathematical argument. A second job builds the Lean lemmas in `formal/` and checks their axioms and their kernel replay, as described in [formal/README.md](formal/README.md). The v1 PDF was compiled with Tectonic, and the v2 artifact with pdfLaTeX. TeX engines may produce different pagination.
 

@@ -38,7 +38,7 @@
 {\noindent\fontsize{21}{24}\selectfont\bfseries\color{ink}Connected Euclidean sets with a single\\ nondegenerate connected type\par}
 \medskip
 {\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad December 2026,
-revised 25 December 2026 (v2)\par}
+revised 25 December 2026 (v2.1)\par}
 \medskip
 \begin{abstract}
 For each positive integer $k$ we construct in ZFC a connected subset of
@@ -182,9 +182,17 @@ translates the inner half of the cube of radius $\rho$ and fixes the
 outside. The perturbation of the identity is Lipschitz with constant
 less than $1/2$. Solving the inverse equation by contraction proves
 bijectivity, and the map and its inverse are $2$-Lipschitz. It permutes
-rational vectors since it is finitely piecewise affine with rational
-data and invertible linear parts. In a nonroot copy require it to fix the
-origin. In the root require it to preserve $L$ setwise.
+rational vectors. Indeed the copy is the union of finitely many closed
+cells on each of which the clamped factor is $1$, is $0$, or equals
+$2-2\sigma(z_k-u_k)/\rho$ for a fixed coordinate $k$ and sign $\sigma$
+with $\|z-u\|_\infty=\sigma(z_k-u_k)$. On such a cell the map is
+$z\mapsto Az+c$ with $c$ rational, where $A$ is the identity or
+$A=I-(2\sigma/\rho)\,a\,e_k^{\top}$ for the $k$th unit vector $e_k$.
+The determinant $1-2\sigma a_k/\rho$ of the latter lies in $(1/2,3/2)$.
+Thus rational vectors have rational images. A vector with a rational
+image is rational, since the inverse of the affine map on a cell
+containing it has rational data. In a nonroot copy require the map to
+fix the origin. In the root require it to preserve $L$ setwise.
 
 Lift such a map to $W$ by moving the child subtrees at the permuted sites
 by the canonical identifications, keeping all descendant coordinates.
@@ -359,6 +367,10 @@ with endpoints of order two in $T$.
 
 Cut off the open direction at $a$ away from $b$ and that at $b$ away
 from $a$. The middle region of $S$ left by the cuts lies in $O$.
+Indeed its points off $[a,b]$ lie in side subtrees attached at
+interior points of $[a,b]$. Each of these subtrees has total length
+less than $\eta$, so these points are within distance less than
+$\eta$ of $[a,b]$.
 Its graph is a continuous image of $X_S$. Collapse each removed
 direction to the graph point at its cut and keep the middle fixed.
 This is continuous by pasting on three relatively closed sets, adjoining
@@ -467,9 +479,17 @@ probability of full support on $C$, obtained for instance by a
 homeomorphism from Cantor space. It is constant across the closed
 gaps, and increases between two points of $C$ whenever the intervening
 open interval meets $C$. Its restriction is onto. The images of gaps
-form a countable dense subset of the open unit interval. Carry that
-set to the interior rationals by an increasing homeomorphism, using
-order back-and-forth and completion.
+form a countable dense subset of the open unit interval. Indeed no
+gap ends at a parameter end, since $C$ accumulates there, so by full
+support the image of each gap is interior. If $x<y$
+in $C$ have different images, then $(x,y)$ meets the perfect nowhere
+dense set $C$. So it contains a gap with points of $C$ between $x$
+and the gap and between the gap and $y$, and the image of this gap
+lies strictly between those of $x$ and $y$. Cantor's back-and-forth
+argument gives an order isomorphism of this countable dense set onto
+$\Q\cap(0,1)$. It extends by monotone completion to an increasing
+homeomorphism of $[0,1]$, and composing the distribution function
+with it gives $\rho$.
 
 In this description $C$ is an interval with each interior rational
 split into two consecutive points. Its order topology is the subspace
@@ -492,9 +512,11 @@ partial matching of its interior rationals respecting its orientation.
 For the regular templates ignore the prescribed edges and contract
 $F$ to a single vertex when $F$ is nonempty. Require the remaining
 undirected multigraph to be a forest, counting loops and parallel
-pairs as cycles. In adding an edge we may always keep one end fresh,
-outside $F$ and outside the vertices of the finitely many arrows
-added so far. Initial prescriptions of unrestricted templates do
+pairs as cycles. In adding an edge we may always keep one end fresh:
+different from the other end, outside $F$, and outside the vertices
+of the finitely many arrows added so far. An edge with a fresh end
+never closes a cycle, a loop or a parallel pair, since no other edge
+meets that end. Initial prescriptions of unrestricted templates do
 not enter this freshness condition. Each template must of course
 respect its own finite prescribed matching.
 Even in a specified open order interval there are infinitely many
@@ -610,8 +632,16 @@ nowhere dense as well.
 \step{Labels.}
 An orbit for these partial homeomorphisms meeting the old interior
 set has just one old point and unique reduced transport from it.
-Indeed two different reduced paths to the same point would give
-a nonempty reduced return by reversing one and cancelling. Extend
+Indeed suppose two different reduced words carry an old point $x$
+to the same point. Following the first and then the second backwards
+gives a trajectory from $x$ to $x$. Deleting a letter immediately
+followed by its inverse leaves a trajectory with the same ends, since
+the letters act by partial bijections. Repeating this we reach the
+free reduction of the combined word, which is nonempty because
+distinct reduced words are distinct in the free group. It is a
+nonempty reduced return from the old point $x$ to itself, which was
+excluded. Cancelling only at the common endpoint would instead give
+a loop at a point that need not be old. Extend
 the old labels along those paths by the products of the prescribed
 motions, using inverses for reverse steps. These orbits together
 form a meager set, since there are countably many words and the
@@ -675,8 +705,9 @@ $D$ to within $\eta$ by a field taking only finitely many values in $G$.
 Choose increasing finite sets $A_n$ exhausting $B$ such that distinct
 members of $A_n$ lie in distinct $(n-1)$-gaps. Take, for instance,
 the longest initial segment of length at most $n$ with this property.
-The mesh estimate proves exhaustion. Let $F_n$ be the set of $n$-gaps
-of the members of $A_n$.
+These segments increase with $n$, since sites in distinct $(n-1)$-gaps
+lie in distinct $n$-gaps. The mesh estimate proves exhaustion. Let
+$F_n$ be the set of $n$-gaps of the members of $A_n$.
 
 At absolute level $n$ list all the following templates. A regular one
 matches the portions of $C_n$ in two whole open $(n-1)$-gaps. It
@@ -704,7 +735,12 @@ one extremum next to the band cut, with the old gap endpoint omitted
 on the other side. Thus the extremal conventions agree. Use unrestricted
 templates there. This continues with two truncated gaps, shrinking
 to the ends. Every interior residual point is eventually in a whole
-matched gap.
+matched gap. Formally, for $n\ge N$ a \emph{whole} gap of the match
+at level $n$ is an $n$-gap contained in the band. By induction on $n$
+it is an internal gap of a matched portion, and the match pairs it
+with a whole $n$-gap of the other band. The \emph{truncated} gaps at
+level $n$ are the intersections of the band with the two $n$-gaps
+containing its ends.
 
 In a pair of whole gaps we can commit to sending a site $b_j$ to a
 site $b_l$ of the same requested type, provided neither gap already
@@ -717,6 +753,23 @@ both belong to $A_n$, and always thereafter. Until then use an
 unrestricted template with the indicated child prescription.
 An uncommitted whole gap always uses a regular template with no
 prescription.
+
+Here a matched pair $(\gamma,\gamma')$ of whole gaps, with $\gamma$ in
+the source band and $\gamma'$ in the target band, \emph{carries} a
+commitment $b_j\mapsto b_l$ made so far if $b_j\in\gamma$ and
+$b_l\in\gamma'$. The pair is \emph{free} if it carries none, and
+$\gamma$ in its source role and $\gamma'$ in its target role carry
+a commitment exactly when the pair does. The relation is symmetric
+in the two sides. If $\gamma'$ contains the target site $b_l$ of a
+commitment $b_j\mapsto b_l$, then $b_j\in\gamma$, and conversely.
+Indeed from the level of the commitment on, the child pair containing
+$b_j$ and $b_l$ is prescribed at every refinement, so the gaps of
+these two sites stay matched to each other. Hence in a free pair
+every source site of $\gamma$ and every target site of $\gamma'$ is
+uncommitted. A pair at the current level carries at most one
+commitment, since commitments are made only in free pairs. At the
+next level exactly one child pair inherits it, and all other child
+pairs are free.
 
 The two bands of a request may overlap or coincide. Then one gap can
 occur twice in a match, once as a source gap and once as a target gap,
@@ -779,7 +832,9 @@ once on each side.
 Fix \emph{one} nonprincipal ultrafilter $\U$ on the positive integers
 for the entire construction. For each request construct two provisional
 matches with the same tag. Finish their end preparations and take them
-to the same depth. Alternate turns between the two matches. Each
+to the same depth. Alternate turns between the two matches. The
+levels traversed during a turn are \emph{active} for the match whose
+turn it is and \emph{passive} for the other match. Each
 match has its own enumeration of tasks, alternating the source and
 target sites inside its bands.
 
@@ -870,8 +925,15 @@ arbitrary value in $L\setminus M$. Transport by the restrictions
 $h|L$ of the background motions of the retained requests, and by
 their inverses in reverse steps. The absence of nonempty reduced
 returns gives well-defined labels, even though the family of
-requests may have size $\cc$. Every local change preserved the
-restriction to $L$. This defines $f$ everywhere, once for all requests.
+requests may have size $\cc$. Indeed, by the free reduction in the
+proof of Lemma~\ref{template}, two different reduced paths from the
+representative to one point would give a nonempty reduced word fixing
+the representative. So each point of the orbit is reached by a unique
+reduced path. The reduced path to the image of a point under a request
+or its inverse is obtained from the path to that point by adding or
+cancelling that letter, so the labels respect every request.
+Every local change preserved the restriction to $L$. This defines $f$
+everywhere, once for all requests.
 
 \step{Limits of motions.}
 After any finite number of installations the assigned field on the
@@ -920,10 +982,23 @@ if it is a site, or its end preparation if it is an end. On $Z$ all
 fields already agree on $L$. At every interior break of the finite
 field the adjacent motions agree on the height of the break, because
 it was a gap endpoint fixed by the two motions when the change was
-installed. Further changes use strictly smaller gaps away from that
-endpoint. Thus at $x$ all adjacent values carry $f(x)$ to $f(\phi x)$,
-and the finite field has property \eqref{input} by continuity of each
-of its finitely many homeomorphisms and inverses. For each chosen test
+installed. In detail, the interior breaks are endpoints of installed
+gaps, and distinct installed gaps never share an endpoint. Indeed an
+endpoint of an $m$-gap lies in $C_m$ but not in $C_{m-1}$, so it is
+not an endpoint of a gap of another level, and it bounds only one
+$m$-gap since $C_m$ is perfect. Let $p$ be an endpoint other than a
+band end of a gap installed at level $m$, with inherited motion $a$
+and installed motion $a'$. Further changes inside this gap use strictly
+smaller gaps whose closures lie inside it, so the finite field is $a'$
+on its side of $p$ near $p$. An installed gap meeting every
+neighborhood of $p$ on the other side contains $p$. So it has lower
+level and contains the gap installed at level $m$, and it was installed
+earlier, since the installations of a match are made level by level.
+Hence the finite field is $a$ on that side near $p$. Both motions lie
+in $G_m$ and fix the height $c_{q_m}$ of $p$. Thus at $x$ all adjacent
+values carry $f(x)$ to $f(\phi x)$, and the finite field has property
+\eqref{input} by continuity of each of its finitely many homeomorphisms
+and inverses. For each chosen test
 its values on arbitrary inputs agree with those of the final field.
 If $y_i\to f(x)$ this proves convergence of every test on $g_{x_i}y_i$
 to its value at $f(\phi x)$, hence the forward implication.
@@ -1045,6 +1120,10 @@ $r'+\lambda<\delta$ on all interior motions, independently of the
 sizes of the endpoint supports.
 
 The order maps paste to an order homeomorphism of closed arcs.
+Property \eqref{input} holds along a sequence as soon as it holds
+along each infinite part of a finite partition of its indices. So we may treat
+separately the terms in one band, the terms equal to one division
+point, and near the junction of two pieces the terms in each piece.
 Within a band and at a fixed auxiliary division point, \eqref{input}
 holds by Lemma~\ref{band} on each side and the chosen motion at the
 point. On approach to an end of a piece the motions are at $D$-distance
@@ -1161,7 +1240,11 @@ points at a fixed positive distance from the arc, since the distance
 to the arc is the distance to the attachment. Those points would
 be uniformly separated, contradicting total boundedness. For points
 tending to a point on the arc their attachments tend to that same
-point, by the tree metric.
+point, by the tree metric. Distinct components off the arc have
+distinct attachments, since each interior trivalent point has just
+one unused direction. A fixed component accumulates on the arc only
+at its own attachment, since the distance from its points to the arc
+is their distance to that attachment.
 
 Fix $x\in T$ and use the earliest matched arc containing it. Unless
 it is the initial arc, $x$ is different from the backward attachment,
@@ -1216,12 +1299,18 @@ most $k$ in $\R^{2k+1}$.
 For each of the coordinates of a Euclidean space choose a countable
 dense set of levels. Any subspace in which every point has at most
 $r$ coordinates in their respective sets has dimension at most $r$.
+We prove this by induction on $r$, simultaneously for all Euclidean
+spaces and all choices of levels.
 For $r=0$ open boxes with faces at the chosen levels give a clopen
-base. Inductively the relative boundary of each such box is a finite
-closed union of pieces on its faces, each having at most $r-1$
-remaining coordinates in the chosen sets. They have dimension at most
-$r-1$ by induction. The finite closed sum theorem and the definition
-of small inductive dimension give the assertion.
+base. Inductively the relative boundary of each such box lies in the
+finite union of the relatively closed pieces of the subspace on its
+faces. A face lies in a coordinate hyperplane at a chosen level.
+Identify this hyperplane with a Euclidean space of one dimension less,
+carrying the remaining sets of levels. Each point of the piece on that
+face then has at most $r-1$ remaining coordinates in the chosen sets,
+so the piece has dimension at most $r-1$ by induction. The finite
+closed sum theorem, monotonicity and the definition of small inductive
+dimension give the assertion.
 
 Apart from the countably many true terminal points, $X$ is covered
 by countably many relatively closed pieces of the form
@@ -1290,15 +1379,15 @@ completes the proof of Theorem~\ref{main}. \hfill$\square$
 \noindent\textbf{Authorship and AI use.}
 Javi Lopez directed the research. OpenAI Codex (GPT-6) developed the
 construction, wrote the proof and performed the internal mathematical
-reviews. Anthropic Claude prepared version~2 from AI review passes,
-including the completions listed below. The argument is a written
+reviews. Anthropic Claude prepared versions~2 and~2.1 from AI review
+passes, including the completions listed below. The argument is a written
 proof. The
 \href{https://github.com/Javilop/erdos-910-connected-sets}{project repository}
 contains the \LaTeX{} source of this article, a guide to the proof and
 checks of the document build, which also produce the PDF. Those checks
 concern the files and typesetting only.
 
-\section*{Changes in v2}
+\section*{Changes in v2 and v2.1}
 Version~1 is dated 21 December 2026 (repository commit
 \texttt{4ab7513}). Version~2 makes the following changes. They come
 from AI review passes by Anthropic Claude and are written out at more
@@ -1329,6 +1418,23 @@ is given.
 \end{itemize}
 No statement, construction, or theorem, lemma, section or equation
 number is changed. The reference list is renumbered.
+
+Version~2.1, also dated 25 December 2026, writes out short steps
+flagged by a review of the article alone and by an adversarial
+review, both AI review passes by Anthropic Claude. Section~\ref{vertical}:
+why local translations permute rational vectors.
+Lemma~\ref{connect}: why the middle region lies in $O$.
+Lemma~\ref{template}: density of the gap images; a fresh end differs
+from the other end; unique reduced transport by free reduction.
+Lemma~\ref{band}: why the sets $A_n$ increase; definitions of whole
+and truncated gaps, of a pair carrying a commitment, and of active and
+passive levels; unique transport on $Z$; installed gaps never share an
+endpoint. Lemma~\ref{arc}: splitting a sequence into finitely many parts.
+Section~\ref{assembly}: distinct components have distinct attachments.
+Section~\ref{dimension}: the induction runs over all Euclidean spaces.
+The attacks considered and the answers are summarized in the file
+\texttt{REVIEW-NOTES.md} of the repository. Again no statement,
+construction or numbering is changed.
 
 \clearpage
 \begin{thebibliography}{E82}
