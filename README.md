@@ -1,7 +1,8 @@
 # Connected Euclidean sets with a single nondegenerate connected type
 
-**Javi Lopez · December 2026 · v2.1, 25 December 2026**  
-[Paper v2.1 (PDF, CI artifact)](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-910-connected-sets/blob/7428748599f71b72e815c056b4127bff12015196/paper.pdf) · [Review notes](REVIEW-NOTES.md) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
+**Javi Lopez · December 2026 · v2.2, 26 December 2026**
+
+[Paper v2.2 (PDF, CI artifact)](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-910-connected-sets/blob/7428748599f71b72e815c056b4127bff12015196/paper.pdf) · [Review notes](REVIEW-NOTES.md) · [Public checks](https://github.com/Javilop/erdos-910-connected-sets/actions) · [Erdős #910](https://www.erdosproblems.com/910)
 
 For each positive integer *k*, the paper constructs in ZFC a connected subset of Euclidean space of dimension *2k* + 1. The set itself has dimension *k*. Every connected subset with at least two points is homeomorphic to the entire set, and there are exactly continuum many such subsets.
 
@@ -12,6 +13,8 @@ Taking *k* = 2 gives a single example in five-dimensional space for both questio
 * This repository gives, to our knowledge, the first written proof in ZFC that part (i) fails. The example with *k* = 1 lies in ℝ³, and the example with *k* = 2 in ℝ⁵ answers both parts at once. If the proof is confirmed, this is the step that moves the Formal Conjectures statement `erdos_910.parts.i`, now tagged `research open`, to solved (in the negative).
 * Part (ii) alone already had a classical negative answer: Duda (1968) and Tymchatyn–Yang (2004). What is new is part (i), obtained here in the same example as part (ii) when *k* = 2.
 
+**Correction in v2.2.** The EPAD reviewer of [wndbpu](https://erdosproblemaday.com/submission/wndbpu) pointed out that the two sites of a commitment could still be in the same ambient gap at installation in v2.1. A later use of one site in its opposite role could then invalidate the cutoff argument. We adopted a strengthened form of the suggested delay in [Lemma 6](paper.tex#L807-L861). At installation, each ambient gap excludes every low site except its own center, even before truncating at a band end. A site matched to itself is already used on both sides. A [self-paired gap](paper.tex#L774-L790) uses one template. The extra waiting is finite. Lemma 7 and §7 use the same conclusions.
+
 **Version 2.** After three AI review passes, [paper.tex](paper.tex) folds the four expository points G1–G4 of the [verification guide](VERIFICATION-GUIDE-wndbpu.md) into the proof:
 * G1, Lemma 6: a gap that is both a source and a target when the two bands overlap. Commitments are attached to ordered pairs of gaps.
 * G2, Lemma 6: words of length one in the loop exclusion, including a request that pairs a band with itself in the opposite orientation.
@@ -20,7 +23,7 @@ Taking *k* = 2 gives a single example in five-dimensional space for both questio
 
 It also adds references: Tymchatyn–Yang and Lelek for the second question; Moise, Henderson, Cook and Hoehn–Oversteegen for the compact analogue; Erdős's remark on three types; Kuratowski–Sierpiński; Charatonik–Dilks; the pinned Formal Conjectures file; the lefttosolve reductions; and Yi Yu's notes on plane sets. It adds one sentence on what is new. A "Changes in v2" note at the end of the paper lists the changes. No statement, construction or numbering of theorems, lemmas, sections or equations changed. The guide's line numbers refer to v1.
 
-**Version 2.1.** A review of the paper alone and an adversarial red-team review, both by AI, found no error. Version 2.1 writes out the short steps they flagged, again with no change to any statement, construction or numbering:
+**Version 2.1.** Two AI reviews of the paper missed the installation gap that EPAD subsequently identified. See the v2.2 correction above. Version 2.1 writes out the short steps they flagged, again with no change to any statement, construction or numbering:
 * §2: why a local translation permutes rational vectors (the inverse of each affine piece is rational);
 * Lemma 3: why the middle region left by the two cuts stays in the given open set;
 * Lemma 5: density of the gap images in the interval coordinates; a fresh end must differ from the other end of its arrow; unique reduced transport from an old point, by free reduction;
@@ -29,7 +32,7 @@ It also adds references: Tymchatyn–Yang and Lelek for the second question; Moi
 
 The "Changes in v2 and v2.1" note at the end of the paper lists these. [REVIEW-NOTES.md](REVIEW-NOTES.md) records the attacks that were tried and the answers.
 
-**Where the PDF is.** The authoritative PDF of the current version (v2.1) is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+**Where the PDF is.** The authoritative PDF of the current version (v2.2) is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-910-connected-sets/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
 * The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
 * Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
 * So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`, which now fails if a `paper.pdf` is present.
@@ -78,7 +81,7 @@ This example illustrates the construction for one pruning. The general back-and-
 
 Version 2 of the paper folds these three points into the proof of Lemma 6 (G1–G3 in the guide). They are kept here for readers of v1.
 
-**A gap can have two roles.** In one provisional match keep a separate source list and target list. A commitment is attached to an ordered *pair* of corresponding gaps. Even for identical bands the two copies have separate lists. For instance, if a source site $b_j$ has target $b_l$, the source copy of $b_l$ may still need an image. Refining a given site away from previously committed sites uses only its own list. There are finitely many of them at each turn, so the mesh estimate suffices. The partner gap of a free gap is free by construction.
+**A gap can have two roles.** In one provisional match keep a separate source list and target list. A commitment is attached to an ordered *pair* of corresponding gaps. Even for identical bands the two copies have separate lists. For instance, if a source site $b_j$ has target $b_l$, the source copy of $b_l$ may still need an image. Refining a given site away from previously committed sites uses only its own list. There are finitely many of them at each turn, so the mesh estimate suffices. The partner gap of a free gap is free by construction. A gap paired with itself has one ordered pair and one template. See the v2.2 correction above for the separate requirement at installation.
 
 **A word of length one.** Each template edge has two formal orientations, even if it is a loop. A reversal means following the same edge with the opposite orientation. Going round a loop once therefore gives a closed walk without backtracking, also at the cyclic join. The argument at the first separating level excludes an unprescribed loop just as it excludes a longer reduced return. The two end preparations are made before the interior turns. An unrestricted change can be needed only in a region still carrying the original background. After the first installation on a chain the clearance rule makes every subsequent correction a high one.
 
@@ -93,15 +96,15 @@ Version 2 of the paper folds these three points into the proof of Lemma 6 (G1–
 
 ## Verification and attribution
 
-This is a written mathematical proof. It makes no claim of Lean verification, external review, or certification by any problem tracker. The paper is self-contained apart from standard background theorems. No numerical experiment or additional manuscript is required.
+This is a written mathematical proof. We make no claim of Lean verification of the full construction or of certification by a problem tracker. The paper is self-contained apart from standard background theorems. No numerical experiment or additional manuscript is required.
 
-Six independent AI review passes and an AI red-team pass found no mathematical error; the expository gaps they flagged are written out in v2 and v2.1 (see [REVIEW-NOTES.md](REVIEW-NOTES.md)). A human topologist's reading of the forcing paragraph in the proof of Lemma 5 and of the two-match scheduling in Lemma 6 would be very welcome.
+The earlier AI reviews recorded in [REVIEW-NOTES.md](REVIEW-NOTES.md) predate the gap identified by EPAD. The v2.2 correction above supersedes their assessment of this step. A human topologist's reading of the forcing paragraph in the proof of Lemma 5 and of the two-match scheduling in Lemma 6 would be very welcome.
 
 A separate [verification guide for §§4–7](VERIFICATION-GUIDE-wndbpu.md) gives line-by-line derivations of the steps stated briefly there. It comes with Lean lemmas for the finite and algebraic steps in [`formal/`](formal/README.md) and finite numerical checks in `checks/steps/`. These are aids for a referee. The proof is the written argument.
 
-A [second reading](SECOND-READ-wndbpu.md), written after the review of 26 December 2026, maps the parts not yet read (the rest of Lemmas 5–6, Lemma 7 and the assembly) to the exact lines of paper.tex at commit 8c3d985.
+The [second reading](SECOND-READ-wndbpu.md) retains its historical references to v2.1 at commit 8c3d985 and points to the corrected installation rule in v2.2.
 
-Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout. Anthropic Claude prepared the verification guide, the Lean lemmas in `formal/` and their GitHub Actions job, and the finite checks in `checks/steps/`. Claude also prepared v2 of the article from three AI review passes, v2.1 from a review of the paper alone and a red-team pass, and the review notes.
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed the construction, drafted the paper and performed internal mathematical reviews. These reviews used AI throughout. Anthropic Claude prepared the verification guide, the Lean lemmas in `formal/` and their GitHub Actions job, and the finite checks in `checks/steps/`. Claude also prepared v2 of the article from three AI review passes, v2.1 from a review of the paper alone and a red-team pass, and the review notes. OpenAI Codex prepared the v2.2 correction and the corresponding updates to both reading guides.
 
 To check the files, run `python3 checks/files.py`. To compile the paper in a temporary directory, with the result copied to `build/paper.pdf`, run `bash checks/build.sh` with Tectonic or pdfLaTeX, the article's LaTeX packages and Poppler installed. GitHub Actions performs both checks and uploads the PDF as the `paper-pdf` artifact. They verify the document and its reproducibility, not the mathematical argument. A second job builds the Lean lemmas in `formal/` and checks their axioms and their kernel replay, as described in [formal/README.md](formal/README.md). The v1 PDF was compiled with Tectonic, and the v2 artifact with pdfLaTeX. TeX engines may produce different pagination.
 

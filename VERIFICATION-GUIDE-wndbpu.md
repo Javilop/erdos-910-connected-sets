@@ -7,7 +7,7 @@ These are Lemma 5 (simultaneous maps on the Cantor levels), Lemma 6 (band matchi
 X → X_S for every nondegenerate connected subset, which is all of part (i). The review checked
 Sections 2, 3 and 8.
 
-**Line numbers refer to version 1 of the paper,** [`paper.tex` at the reviewed commit `4ab7513`](https://github.com/Javilop/erdos-910-connected-sets/blob/4ab751369a36fa6c62d61f78da441f6c0cd9c188/paper.tex),
+**Except for explicit links to v2.2, line numbers refer to version 1 of the paper,** [`paper.tex` at the reviewed commit `4ab7513`](https://github.com/Javilop/erdos-910-connected-sets/blob/4ab751369a36fa6c62d61f78da441f6c0cd9c188/paper.tex),
 which was unchanged through commit `7428748`. Version 2 of `paper.tex` folds G1–G4 (§5) into the proof and adds
 references. It keeps all theorem, lemma, section and equation numbers, but its line numbers differ. This guide adds:
 
@@ -19,12 +19,13 @@ references. It keeps all theorem, lemma, section and equation numbers, but its l
 
 ## Summary
 
-- **We found no false step and no missing argument in Sections 4–7.** Every step either holds as
-  written or follows in a few lines from material already in the text. Those few lines are written out below.
+- **Correction, 26 December 2026.** The first version of this guide missed an installation condition in Lemma 6.
+  The EPAD reviewer of wndbpu identified the gap and suggested delaying installation. D15, G1 and G2(b) below
+  now describe the [corrected v2.2 rule](paper.tex#L807-L861).
 - **Four points of exposition deserve a full write-up** (§5): a gap with two roles when bands overlap (G1);
   words of length one, including orientation-reversing self-requests (G2); the commutation behind the
-  inverse fields (G3); and forcing the Lemma 5 exclusion on every letter of the word (G4). None changes
-  the construction or a statement.
+  inverse fields (G3); and forcing the Lemma 5 exclusion on every letter of the word (G4). These clarifications left the original statements intact. Version 2.2 later
+  changed the installation rule in Lemma 6. See D15 below.
 - **Eleven further points are terse but correct** (§6). The most useful two:
   - "fresh" in Lemma 5 must also exclude the other end of the same arrow;
   - in Lemma 6 the inverse-retention identity is needed for a whole tail of high changes, not just one.
@@ -224,9 +225,25 @@ members lie in distinct (n−1)-gaps.
 
 So the conventions match, and every interior residual point eventually lies in a whole matched gap.
 
-**D15 (cutoffs and clearance, l.692–730).** Let U be the common upper bound chosen at an installation (l.706–711).
-Every other site b_{j′} in the two gaps has a height c_{j′} with second coordinate j′ + √2 > U + 2. A later change inside this region uses
-s = min(j′, l′) + √2 − θ > U + 1. So:
+**D15 (cutoffs and clearance, l.692–730, corrected in [v2.2](paper.tex#L807-L861)).** The original reading of l.706–711
+did not rule out a target center remaining in the source region, where it could later need an image. Apply the following
+rule within each match, including both end preparations.
+
+1. For $b_j\mapsto b_l$ choose $U$ strictly above both height coordinates, upper bounds for the inherited and new
+   motions $a,a'$, all earlier cutoffs and bounds on the chain, and the specified $R$ if any.
+2. Keep the horizontal commitment and the inherited motion during the wait. Require $a,a'\in G_m$ and
+   $b_i\in A_m$ whenever $i+\sqrt2\le U+2$. Both lists are increasing and exhaustive. There are finitely many
+   indices to include, so this costs finitely many levels within preparation or the active turn. The passive
+   match simply advances with its previously eligible commitments.
+3. In the ambient source $m$-gap the only such site is $b_j$. In the ambient target gap it is $b_l$. This follows
+   from separation already at level $m-1$ and is tested **before** cutting an end gap down to its band.
+   For $j\ne l$ a later use of either center in its opposite role is outside the corresponding installed pair.
+   For $j=l$ both roles are already occupied. A paired end is outside the interior list on its own side.
+4. Every descendant pair stays within the installed pair on both sides. The next centers therefore both have
+   height coordinates above $U+2$, giving $s=\min(j',l')+\sqrt2-\theta>U+1$ for $0<\theta<1$.
+
+This gives all three estimates used in the limit argument.
+
 - c_{j′} and c_{l′} lie in H_s, as Lemma 2(a) needs;
 - s exceeds an upper bound of the inherited motion, so the new motion is b·a with b supported in H_s and a fixing H_s pointwise;
 - since U is also chosen above all earlier cutoffs on the chain, **cutoffs strictly increase along each chain**.
@@ -235,7 +252,7 @@ Sites are used once on each side, so min(j′, l′) → ∞ along a chain, and 
 
 If R is specified, every site height satisfies j + √2 > R, so θ can be chosen with s ≥ R, and every change is a
 postcomposition supported in H_R. Without R, the unrestricted rule is needed only over the initial background
-and only when min(j, l) + √2 ≤ R_h, which happens finitely often.
+and only when min(j, l) + √2 ≤ R_h for a fixed upper bound R_h of h, which happens finitely often.
 
 **D16 (the passive-level invariant, l.735–753).** This is not stated as one sentence, but it is what l.784–795
 use. At a level passive for a match:
@@ -361,12 +378,12 @@ connected subset is covered.
 coincide. This is common, since S ⊆ T shares spines with T. A gap γ can then be a source gap paired with φ(γ)
 and also a target gap paired with φ^{−1}(γ).
 - **Convention.** A commitment belongs to an ordered gap *pair*. Each provisional match keeps a source list and a target list.
-- **Templates.** γ in its source role is refined by the template on (γ, φγ), and in its target role by the template on (φ^{−1}γ, γ). These are different templates with different portions, so their prescriptions cannot conflict.
+- **Templates.** γ in its source role is refined by the template on (γ, φγ), and in its target role by the template on (φ^{−1}γ, γ). Distinct ordered pairs use separate templates. If γ is paired with itself, the two descriptions give one ordered pair and one template, with at most one prescribed child pair. The source and target lists remain separate. See [v2.2](paper.tex#L774-L790).
 - **Reading the text.** "Neither gap already carries a commitment" (l.680) and "no second commitment … while it carries one" (l.683) refer to the role in question.
 - **Freedom after finitely many levels.** Refining a site until its gap is free (l.742–745) uses only the list of its own role. That list is finite at every turn, so the mesh argument still applies. The partner of a free gap is free, because commitments are recorded on pairs.
 - **The loop exclusion is unaffected.** At a visited point the two incident commitments may come from different roles, but both name sites of A_n in the same (n−1)-gap, so the sites are equal (D18.5).
 
-The README states this convention under "A gap can have two roles". Version 2 states it in the proof of Lemma 6, after the rules for commitments.
+The README states the convention under "A gap can have two roles". In v2.2 the installation condition in D15 also applies when a site occurs on both lists.
 
 **G2. Words of length one (l.766–799).**
 - **(a) A loop.** Suppose a single request r and a point x ∈ Z satisfy φ_r(x) = x.
@@ -376,7 +393,12 @@ The README states this convention under "A gap can have two roles". Version 2 st
   4. The m-gap of x is mapped to itself by an unprescribed arrow. This unprescribed loop is excluded by (c). In Lean, freshness gives c t ≠ p t, so an unprescribed arrow is never a loop, and both `closed_walk_prescribed` and `separated_unprescribed` allow walks of length one.
 - **(b) Orientation-reversing self-requests.** If the two bands of a request are the same band with reversed orientation, φ is a decreasing self-homeomorphism with exactly one fixed point x*. By (a), x* ∉ Z, so x* is a point of some C_n or a site of B.
   - This agrees with the mechanism. On a self-paired whole gap refined by a regular template, a fixed internal gap would be a loop arrow. By (c) it must be prescribed, so it is the child gap of a self-commitment; otherwise the fixed point of that template lies in C_n.
-  - Every self-paired whole gap containing x* is eventually refined by regular templates. A committed chain becomes eligible. If its two committed sites are distinct, x* cannot stay in the gap of b_j once b_j and b_l separate, since that gap is then paired with a different one. So x* passes to a free, self-paired child, which uses regular templates (l.682–689).
+  - **Installation in v2.2.** A self-paired parent may acquire a commitment with $j\ne l$. Its single template
+    keeps the two designated child gaps paired as the match refines. Wait until the sites are in distinct ambient
+    gaps before installing the motion (D15). At separation, a fixed residual point cannot remain in either of
+    these gaps, which are paired to distinct partners. For $j=l$ the common site is occupied in both roles.
+    In both cases the loop argument above still uses the first separation of the residual point from its site.
+    The same clearance condition is imposed before truncation for a pair of band ends.
 
 Version 1 does not treat this case separately. Version 2 adds (a) and the conclusion of (b) after the loop exclusion of Lemma 6.
 
@@ -472,4 +494,4 @@ These are consistency checks on finite models. The proof is the written argument
 
 ---
 
-Prepared on 25 December 2026 with assistance from Anthropic's Claude.
+Prepared on 25 December 2026 with assistance from Anthropic's Claude. D15, G1 and G2(b) corrected on 26 December with assistance from OpenAI Codex.

@@ -38,7 +38,7 @@
 {\noindent\fontsize{21}{24}\selectfont\bfseries\color{ink}Connected Euclidean sets with a single\\ nondegenerate connected type\par}
 \medskip
 {\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad December 2026,
-revised 25 December 2026 (v2.1)\par}
+revised 26 December 2026 (v2.2)\par}
 \medskip
 \begin{abstract}
 For each positive integer $k$ we construct in ZFC a connected subset of
@@ -779,9 +779,11 @@ A gap carries a commitment, or is free, always with respect to the
 role under consideration. In its source role a gap $\gamma$ is refined
 by the template on the pair $(\gamma,\gamma')$ formed with its partner,
 and in its target role by the template on the pair $(\gamma'',\gamma)$
-formed with the source gap matched to it. These are different
-templates, so their prescriptions cannot conflict. Even for identical
-bands the two copies of a gap have separate lists. For instance, if a
+formed with the source gap matched to it. Distinct ordered pairs use
+separate templates. If a gap is paired with itself, both descriptions
+refer to the same ordered pair, with just one template and at most
+one prescribed child pair, since a pair carries at most one commitment.
+The site lists distinguish the two roles even for identical bands. If a
 source site $b_j$ is committed to $b_l$, the source copy of $b_l$ may
 still need an image. Since commitments are recorded on pairs, the
 partner of a free gap is free. Likewise the motions chosen below belong
@@ -799,34 +801,64 @@ inside $H_s$ with
         s=\min(j,l)+\sqrt 2-\theta,\qquad 0<\theta<1.
 \]
 Choose $\theta$ small enough to respect the specified $R$ if present,
-so $s\ge R$ in that case. If the two heights are too low for such
-a choice use the unrestricted part of Lemma~\ref{moves}(a).
+so $s\ge R$ in that case. If either height is too low for such
+a choice, use the unrestricted part of Lemma~\ref{moves}(a).
 
-Delay the change until the end of a level $m$ such that $a,a'\in G_m$
-and the two matched $m$-gaps containing the committed pair are so small
-that every \emph{other} site in either gap has second height coordinate
-more than two above a common upper bound for $a,a'$. Choose that
-bound also above all cutoffs and upper bounds previously used on this
-chain. This is possible
-by shrinking mesh, since only finitely many indices must be avoided.
-Install $a'$ only in this open matched gap pair, using it from the next
-level on. Both boundary heights are $c_{q_m}$, fixed by both motions.
-Do the same at each paired band end, treated as a prescribed pair
-throughout its shrinking truncated gaps. There is then just one
-boundary height on the inside to preserve. Finish both end changes
-before making interior commitments, and finish each interior change
-before making another commitment.
+For each commitment, including a prescribed pair of band ends, first
+choose $U$ strictly greater than $v(c_j),v(c_l)$, upper bounds for
+$a,a'$, all earlier cutoffs and upper bounds on this chain, and $R$
+if specified. Keep prescribing the child pair for an interior
+commitment, or following the paired truncated gaps for an end pair,
+with the inherited motion $a$. Delay installation until the end of a
+level $m$ with $a,a'\in G_m$ and with $A_m$ containing every $b_i$
+such that $v(c_i)=i+\sqrt2\le U+2$. This takes finitely many levels
+since only finitely many indices qualify, $A_m$ exhausts $B$ and
+$G_m$ exhausts $G$. In the \emph{ambient} $m$-gaps of the
+two sites on their respective spines, consider all sites of height
+coordinate at most $U+2$ before truncation, whatever their roles.
+Only $b_j$ lies in the source ambient gap and only $b_l$ in the target ambient gap. Indeed distinct
+members of $A_m$ are already in distinct $(m-1)$-gaps. Thus if
+$j\ne l$ the two ambient gaps are distinct, even if an earlier gap
+was paired with itself. If $j=l$ the one site has already been used
+in both roles.
 
-Every later change inside the region of an installation uses a pair
-of other sites on both sides. The matched central sites remain
-committed to each other. By the clearance just imposed, the later
-change can be made above the support of the inherited motion, with
-the displayed choice of $s$. In particular, if $R$ was specified, all
-changes are postcompositions supported inside $H_R$. In the absence
-of a specified $R$, changes needing the unrestricted rule can occur
-only over the initial background and involve a bounded index on
-one side. There are finitely many of them, as a site is used only
-once on each side.
+Install $a'$ only on the matched open gap pair at that level, using
+it from level $m+1$ on. Call $b_j,b_l$ (at an end, the paired cuts)
+the \emph{centers} of this installation. Both boundary heights of a whole gap are
+$c_{q_m}$, fixed by both motions. At an end use only the portions
+inside the bands, with one such boundary height on the inside and
+$a'c_j=c_l$ at the paired cuts. Finish both end installations before
+the interior turns, and each interior installation before the next
+commitment. The extra waiting occurs during preparation or within
+one finite active turn. It adds no task to the passive match.
+
+By refinement, every descendant pair lies inside the installed pair
+on both sides. A later installation there uses a different
+source site and a different target site in the respective gaps. Each
+center is already committed in its own role, or is a band end outside
+the interior list. For distinct centers, ambient separation also
+excludes each center from the other side of every descendant pair,
+whatever its role elsewhere. Thus both later height coordinates
+exceed $U+2$. For the next change on the chain the displayed cutoff
+is therefore greater than $U+1$, above an upper bound for the inherited
+motion and all earlier cutoffs. This gives the increasing high cutoffs
+used in both limits below.
+
+For instance, if $j\ne l$ and the source copy of $b_l$ later needs
+an image, its source gap lies outside this installation's source gap.
+Its change belongs to a different branch. Apply the same estimate
+to the innermost earlier installation containing that source gap,
+if any. Its source center differs from the new source site, and the
+target gaps are nested in the same order. If there is no such
+installation, this is a first change over $h$.
+
+With a specified $R$, even a first change
+can use $s\ge R$ since the sites of both closed bands lie above $R$.
+All corrections then act only in $H_R$. Otherwise an unrestricted
+change can occur only over the original background $h$ and requires
+one height coordinate at most a fixed upper bound for $h$. There are
+only finitely many such changes on the band, since each site is used
+at most once in each role.
 
 \step{A common set of regular levels for finite lists.}
 Fix \emph{one} nonprincipal ultrafilter $\U$ on the positive integers
@@ -845,7 +877,7 @@ many prior commitments and the site differs from their sites on its
 side. Only the list of its own side is used here, and that list is
 finite at every turn. Choose a counterpart of the correct type in the
 corresponding free gap, using density. Make the commitment and refine enough to
-complete the vertical installation and ensure that both sites belong
+complete the vertical installation, including its wait, and ensure that both sites belong
 to the finite lists $A_n$ from then on. Even for a task already met,
 advance at least one level. Throughout these finitely many levels
 the passive match advances by the same number of levels with no new
@@ -1435,6 +1467,19 @@ Section~\ref{dimension}: the induction runs over all Euclidean spaces.
 The attacks considered and the answers are summarized in the file
 \texttt{REVIEW-NOTES.md} of the repository. Again no statement,
 construction or numbering is changed.
+
+\section*{Correction in v2.2}
+Version~2.2, dated 26 December 2026, corrects the installation rule
+in Lemma~\ref{band}. We thank the Erd\H os Problem a Day reviewer of
+submission \texttt{wndbpu} for identifying the missing separation
+condition and suggesting the delay. In version~2.1 a self-paired gap
+could still contain both distinct sites when the motion was installed.
+One site could then be used later in the opposite role inside that
+installation. The same issue arose at a truncated end. We now wait
+until each ambient gap excludes all low sites except its own center.
+A site matched to itself already occupies both roles. This restores
+the cutoff argument without changing the conclusions of
+Lemmas~\ref{band} and~\ref{arc} or their use in Section~\ref{assembly}.
 
 \clearpage
 \begin{thebibliography}{E82}
